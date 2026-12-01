@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoWatt — Produto &amp; Protótipo</title>
+  <style>
+    :root {
+      --eco-green: #1b8a5a;
+      --eco-green-dark: #0f5f3d;
+      --eco-lime: #8bc34a;
+      --eco-amber: #f6a623;
+      --eco-blue: #2b7fb8;
+      --eco-ink: #16261f;
+      --eco-mute: #5a6b63;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      color: var(--eco-ink);
+      background: #f4f7f5;
+      line-height: 1.5;
+    }
+
+    /* ── BARRA DE PROGRESSO ── */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: var(--eco-lime); width: 0%; z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* ── NAVEGAÇÃO ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--eco-green-dark);
+      padding: 0.6rem 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .nav-top {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    nav .logo { color: #fff; font-weight: 800; font-size: 1.05rem; }
+    #menu-toggle {
+      background: none; border: none; color: #fff; font-size: 1.4rem;
+      cursor: pointer; padding: 0.2rem 0.4rem; line-height: 1;
+    }
+    .nav-links {
+      display: none; flex-direction: column; gap: 0.2rem;
+      padding-top: 0.5rem;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a {
+      color: rgba(255,255,255,0.88); text-decoration: none;
+      font-size: 0.85rem; font-weight: 600; padding: 0.4rem 0.5rem;
+      border-radius: 6px; transition: background 0.15s;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+
+    /* ── SEÇÕES ── */
+    section {
+      max-width: 700px; margin: 0 auto;
+      padding: 1.8rem 1rem;
+      border-bottom: 1px solid #dde8e2;
+    }
+    section:last-of-type { border-bottom: none; }
+
+    /* ── CAPA E DIVISORES ── */
+    .capa {
+      background: linear-gradient(135deg, var(--eco-green-dark) 0%, var(--eco-green) 60%, var(--eco-lime) 130%);
+      color: #fff; max-width: 100%; padding: 3rem 1.2rem; text-align: center;
+      border-bottom: none;
+    }
+    .capa .logo-eco { font-size: 2rem; font-weight: 800; margin-bottom: 0.4rem; }
+    .capa h1 { font-size: clamp(1.5rem, 6vw, 2.2rem); color: #fff; margin-bottom: 0.6rem; font-weight: 700; }
+    .capa p { color: rgba(255,255,255,0.92); font-size: 0.92rem; margin-top: 0.4rem; line-height: 1.5; }
+    .capa .autores { font-weight: 700; font-size: 1rem; margin-top: 0.8rem; }
+
+    .divisor {
+      background: linear-gradient(135deg, var(--eco-ink) 0%, var(--eco-green-dark) 100%);
+      color: #fff; max-width: 100%; padding: 2.2rem 1.2rem; text-align: center;
+      border-bottom: none;
+    }
+    .divisor .num-parte {
+      font-size: 0.72rem; font-weight: 800; color: var(--eco-lime);
+      letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.4rem;
+    }
+    .divisor h1 { font-size: clamp(1.3rem, 5vw, 1.8rem); color: #fff; margin-bottom: 0.4rem; font-weight: 700; }
+    .divisor p { color: rgba(255,255,255,0.82); font-size: 0.88rem; }
+
+    /* ── TIPOGRAFIA ── */
+    h2 {
+      font-size: clamp(1.1rem, 4vw, 1.4rem);
+      color: var(--eco-green-dark); font-weight: 700; margin-bottom: 0.2rem;
+    }
+    h2.titulo-secao {
+      border-bottom: 4px solid var(--eco-lime);
+      padding-bottom: 0.2rem; display: inline-block; margin-bottom: 0.8rem;
+    }
+    h3 { font-size: 0.92rem; color: var(--eco-green); margin-bottom: 0.25rem; font-weight: 700; }
+    p { font-size: 0.88rem; }
+    ul, ol { margin-left: 1.2rem; }
+    li { font-size: 0.86rem; margin-bottom: 0.3rem; line-height: 1.45; }
+    strong { color: var(--eco-green-dark); }
+    a { color: var(--eco-green); }
+
+    /* ── EYEBROW ── */
+    .eyebrow {
+      display: inline-block; font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.13em; text-transform: uppercase; color: #fff;
+      background: var(--eco-green); padding: 0.22em 0.75em;
+      border-radius: 999px; margin-bottom: 0.5rem;
+    }
+    .eyebrow.blue  { background: var(--eco-blue); }
+    .eyebrow.amber { background: var(--eco-amber); }
+
+    /* ── LEAD / NOTA ── */
+    .lead { font-size: 0.88rem; color: var(--eco-mute); margin-bottom: 0.8rem; line-height: 1.5; }
+    .nota { font-size: 0.74rem; color: var(--eco-mute); font-style: italic; margin-top: 0.8rem; line-height: 1.4; }
+
+    /* ── CARDS ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.6rem; margin-top: 0.7rem;
+    }
+    .card {
+      background: #fff; border: 1px solid #dfe8e2;
+      border-left: 5px solid var(--eco-green);
+      border-radius: 10px; padding: 0.7rem 0.8rem;
+      box-shadow: 0 2px 5px rgba(15,95,61,0.07);
+    }
+    .card h3 { font-size: 0.82rem; margin-bottom: 0.2rem; }
+    .card p, .card ul { font-size: 0.76rem; color: var(--eco-mute); margin: 0; }
+    .card ul { margin-left: 0.9rem; }
+    .card.amber { border-left-color: var(--eco-amber); }
+    .card.lime  { border-left-color: var(--eco-lime); }
+    .card.blue  { border-left-color: var(--eco-blue); }
+
+    /* ── MÉTRICAS ── */
+    .metricas {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem; margin-top: 0.7rem;
+    }
+    .metrica {
+      text-align: center; background: #fff; border-radius: 12px;
+      padding: 1rem 0.5rem; border: 1px solid #dfe8e2;
+    }
+    .metrica .valor { font-size: 2rem; font-weight: 800; color: var(--eco-green); line-height: 1; }
+    .metrica .rotulo { font-size: 0.6rem; color: var(--eco-mute); text-transform: uppercase; letter-spacing: 0.07em; margin-top: 0.4rem; }
+
+    /* ── TABELA ── */
+    .table-wrap { overflow-x: auto; margin-top: 0.7rem; -webkit-overflow-scrolling: touch; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.78rem; min-width: 360px; }
+    th { background: var(--eco-green-dark); color: #fff; padding: 0.45rem 0.65rem; text-align: left; font-weight: 600; }
+    td { padding: 0.38rem 0.65rem; border-bottom: 1px solid #e2ebe5; vertical-align: top; }
+    tr:nth-child(even) td { background: #eef5f0; }
+
+    /* ── TAGS ── */
+    .tag { display: inline-block; font-size: 0.62rem; font-weight: 700; padding: 0.12em 0.55em; border-radius: 999px; color: #fff; white-space: nowrap; }
+    .tag.ok    { background: var(--eco-green); }
+    .tag.crit  { background: #c0392b; }
+    .tag.alta  { background: var(--eco-amber); }
+    .tag.media { background: #7f8c8d; }
+
+    /* ── PIPELINE (scroll horizontal no mobile) ── */
+    .pipeline-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 0.7rem; }
+    .pipeline {
+      display: flex; align-items: stretch; gap: 0.5rem;
+      min-width: 480px; padding-bottom: 0.3rem;
+    }
+    .pipeline .etapa {
+      flex: 1; background: #fff; border: 1px solid #dfe8e2;
+      border-top: 4px solid var(--eco-blue); border-radius: 8px;
+      padding: 0.6rem; text-align: center; min-width: 100px;
+    }
+    .pipeline .etapa h3 { font-size: 0.75rem; margin-bottom: 0.2rem; color: var(--eco-blue); }
+    .pipeline .etapa p  { font-size: 0.65rem; color: var(--eco-mute); margin: 0; }
+    .pipeline .seta { align-self: center; color: var(--eco-mute); font-size: 1rem; padding: 0 0.1rem; }
+
+    /* ── HIGHLIGHT BOX ── */
+    .highlight-box {
+      background: #fff8ec; border: 1px solid #f3d9a6;
+      border-left: 5px solid var(--eco-amber); border-radius: 8px;
+      padding: 0.65rem 0.85rem; margin-top: 0.8rem; font-size: 0.82rem; line-height: 1.5;
+    }
+
+    /* ── ANTES/DEPOIS ── */
+    .antes-depois { display: grid; grid-template-columns: 1fr; gap: 0.65rem; margin-top: 0.65rem; }
+    .ad-col { background: #fff; border: 1px solid #dfe8e2; border-radius: 10px; padding: 0.7rem 0.85rem; }
+    .ad-col.antes { border-left: 5px solid #b0b7b3; }
+    .ad-col.depois { border-left: 5px solid var(--eco-green); }
+    .ad-col h3 { font-size: 0.85rem; margin-bottom: 0.35rem; }
+    .ad-col.antes h3 { color: #8a938e; }
+    .ad-col ul { font-size: 0.78rem; color: var(--eco-mute); margin-left: 0.9rem; }
+
+    /* ── STACK BADGES ── */
+    .stack-badge {
+      display: inline-block; font-size: 0.7rem; font-weight: 600;
+      background: #eef5f0; color: var(--eco-green-dark);
+      border: 1px solid #cfe3d7; border-radius: 6px;
+      padding: 0.2em 0.55em; margin: 0.18em 0.18em 0 0;
+    }
+
+    /* ── TWO-COL ── */
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 0.8rem; margin-top: 0.5rem; }
+
+    /* ── BOTÃO TOPO ── */
+    #top-btn {
+      position: fixed; bottom: 1.2rem; right: 1.2rem;
+      background: var(--eco-green-dark); color: #fff;
+      border: none; border-radius: 50%; width: 44px; height: 44px;
+      font-size: 1.2rem; cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+      display: none; align-items: center; justify-content: center;
+      z-index: 150;
+    }
+
+    /* ── TABLET: 2 colunas no antes/depois e two-col ── */
+    @media (min-width: 500px) {
+      .antes-depois { grid-template-columns: 1fr 1fr; }
+      .two-col { grid-template-columns: 1fr 1fr; }
+      .metricas { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- NAVEGAÇÃO -->
+<nav>
+  <div class="nav-top">
+    <span class="logo">⚡ EcoWatt</span>
+    <button id="menu-toggle" aria-label="Menu">☰</button>
+  </div>
+  <div class="nav-links" id="nav-links">
+    <a href="#produto"      onclick="closeMenu()">📦 Produto</a>
+    <a href="#testes"       onclick="closeMenu()">🧪 Testes</a>
+    <a href="#arquitetura"  onclick="closeMenu()">🏗️ Arquitetura</a>
+    <a href="#dados"        onclick="closeMenu()">📊 Dados</a>
+    <a href="#negocio"      onclick="closeMenu()">💼 Negócio</a>
+    <a href="#gtm"          onclick="closeMenu()">🚀 Go-to-Market</a>
+  </div>
+</nav>
+
+<!-- CAPA -->
+<section class="capa" id="topo">
+  <div class="logo-eco">⚡ EcoWatt</div>
+  <h1>Produto &amp; Protótipo</h1>
+  <p>Plataforma web para monitorar, analisar e simular o consumo de energia elétrica em residências e pequenas empresas.</p>
+  <p class="autores">Alessandro Bento  •  Arthur Campana</p>
+  <p style="margin-top:0.8rem;">Projeto Aplicado IV — Análise e Desenvolvimento de Sistemas<br>UniSENAI Santa Catarina · Campus Florianópolis · 2026</p>
+</section>
+
+<!-- AGENDA -->
+<section>
+  <span class="eyebrow">Roteiro</span>
+  <h2 class="titulo-secao">O que vamos apresentar</h2>
+  <div class="grid">
+    <div class="card"><h3>1 · Produto</h3><p>Protótipo construído no semestre.</p></div>
+    <div class="card"><h3>2 · Testes</h3><p>Casos, resultados e aprendizados.</p></div>
+    <div class="card lime"><h3>3 · Arquitetura</h3><p>Implementação e ambiente.</p></div>
+    <div class="card blue"><h3>4 · Dados</h3><p>Como tratamos os dados e o papel futuro do Big Data comportamental.</p></div>
+    <div class="card amber"><h3>5 · Negócio</h3><p>Proposta de valor e modelo.</p></div>
+    <div class="card amber"><h3>6 · Go-to-Market</h3><p>Vendas, canais e monetização.</p></div>
+  </div>
+  <p class="nota">A apresentação conecta a parte técnica (dados e testes) à parte de negócio.</p>
+</section>
+
+<!-- ══════════ BLOCO 1: PRODUTO ══════════ -->
+<section class="divisor" id="produto">
+  <p class="num-parte">BLOCO 1</p>
+  <h1>Desenvolvimento do Protótipo</h1>
+  <p>O que foi construído e está funcionando.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Demonstração</span>
+  <h2 class="titulo-secao">Estado atual do produto</h2>
+  <p class="lead">Protótipo funcional com frontend (SPA React), backend (Spring Boot) e banco integrados. Fluxo completo: cadastro → login → consumo → equipamentos → dashboard → relatório.</p>
+  <div class="grid">
+    <div class="card"><h3>Autenticação</h3><p>Cadastro, login e perfil com JWT.</p></div>
+    <div class="card"><h3>Consumo</h3><p>Registro mensal em kWh, histórico agrupado por mês e filtros.</p></div>
+    <div class="card"><h3>Equipamentos</h3><p>Cadastro e cálculo automático do consumo esperado diário.</p></div>
+    <div class="card lime"><h3>Metas</h3><p>Barra de progresso: dentro ou acima da meta mensal.</p></div>
+    <div class="card lime"><h3>Dashboard</h3><p>Consumo do mês/ano, média, variação e custo estimado (Chart.js).</p></div>
+    <div class="card lime"><h3>Relatórios</h3><p>Indicadores, gráficos e exportação em PDF nativo.</p></div>
+  </div>
+  <p class="nota">8 telas no frontend React · API REST com 6 grupos de endpoints · banco PostgreSQL com 5 tabelas.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Demonstração</span>
+  <h2 class="titulo-secao">Telas do protótipo</h2>
+  <div class="grid">
+    <div class="card"><h3>Login / Cadastro</h3><p>Layout dividido com identidade da marca e tema claro/escuro.</p></div>
+    <div class="card"><h3>Dashboard</h3><p>Cards de métrica, meta, custo estimado e gráficos.</p></div>
+    <div class="card"><h3>Consumo</h3><p>Registro, histórico por mês, resumo e filtros.</p></div>
+    <div class="card lime"><h3>Equipamentos</h3><p>Cadastro, consumo esperado e total agregado.</p></div>
+    <div class="card lime"><h3>Configurações</h3><p>Tarifa, meta mensal e preview de custo.</p></div>
+    <div class="card lime"><h3>Relatórios + Perfil</h3><p>Exportação em PDF · perfil com segurança.</p></div>
+  </div>
+  <p class="nota">Sugestão: na banca, demonstrar ao vivo com o backend em http://localhost:8080 e o frontend via Vite em http://localhost:5500.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Evolução</span>
+  <h2 class="titulo-secao">Evolução do frontend</h2>
+  <p class="lead">O frontend foi migrado de páginas estáticas (HTML/CSS/JS puro) para uma Single Page Application em React + Vite, com um sistema de design próprio.</p>
+  <div class="antes-depois">
+    <div class="ad-col antes">
+      <h3>Antes — HTML/JS puro</h3>
+      <ul>
+        <li>Páginas .html separadas, Bootstrap</li>
+        <li>Servido via Live Server</li>
+        <li>Sem reaproveitamento de componentes</li>
+        <li>Tema único (claro)</li>
+      </ul>
+    </div>
+    <div class="ad-col depois">
+      <h3>Depois — React + Vite (SPA)</h3>
+      <ul>
+        <li>Componentes reutilizáveis e rotas (React Router)</li>
+        <li>Tema claro/escuro persistente</li>
+        <li>Sidebar retrátil, ícones SVG, layout coeso</li>
+        <li>Toasts, modais, empty states e skeletons</li>
+      </ul>
+    </div>
+  </div>
+  <p class="nota">A API REST (Spring Boot) permaneceu a mesma — a migração foi apenas na camada de apresentação.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Experiência</span>
+  <h2 class="titulo-secao">Melhorias de experiência (UX)</h2>
+  <div class="grid">
+    <div class="card"><h3>Tema claro/escuro</h3><p>Alternância com preferência salva no navegador.</p></div>
+    <div class="card"><h3>Dashboard inteligente</h3><p>Meta com progresso, variação mês a mês e custo estimado.</p></div>
+    <div class="card lime"><h3>PDF nativo</h3><p>Relatório com texto selecionável + gráficos em alta resolução.</p></div>
+    <div class="card lime"><h3>Feedback consistente</h3><p>Toasts, modal de confirmação e estados vazios amigáveis.</p></div>
+    <div class="card blue"><h3>Custo real (Celesc)</h3><p>Estimativa usando a tarifa de Florianópolis (~R$ 0,76/kWh).</p></div>
+    <div class="card blue"><h3>Carregamento</h3><p>Skeletons durante o fetch, sem telas em branco.</p></div>
+  </div>
+</section>
+
+<!-- ══════════ TESTES ══════════ -->
+<section class="divisor" id="testes">
+  <p class="num-parte">BLOCO 1 · Testes</p>
+  <h1>Testes do Protótipo</h1>
+  <p>Casos, resultados e aprendizados.</p>
+</section>
+
+<section>
+  <span class="eyebrow blue">Testes</span>
+  <h2 class="titulo-secao">Casos de teste</h2>
+  <p class="lead">Suíte automatizada: JUnit 5 + Mockito (unitário), Spring Boot Test + H2 (integração) e JaCoCo (cobertura). Endpoints verificados no Postman.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Cenário</th><th>Esperado</th><th>Prior.</th></tr></thead>
+      <tbody>
+        <tr><td>UT-USR-05</td><td>Alterar somente o nome</td><td>Hash da senha preservado</td><td><span class="tag crit">Crítica</span></td></tr>
+        <tr><td>UT-EQU-01</td><td>Associar equipamento</td><td>consumo = horas × consumo/hora</td><td><span class="tag crit">Crítica</span></td></tr>
+        <tr><td>UT-JWT-02</td><td>Token adulterado/expirado</td><td>Exceção, sem autenticação</td><td><span class="tag crit">Crítica</span></td></tr>
+        <tr><td>SEC-05</td><td>Usuário A acessa dados de B</td><td>Operação negada (IDOR)</td><td><span class="tag crit">Crítica</span></td></tr>
+        <tr><td>WEB-02</td><td>E-mail inválido no cadastro</td><td>HTTP 400 com validação</td><td><span class="tag alta">Alta</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow blue">Testes</span>
+  <h2 class="titulo-secao">Resultados: o que funcionou</h2>
+  <div class="metricas">
+    <div class="metrica"><div class="valor">61</div><div class="rotulo">Testes aprovados</div></div>
+    <div class="metrica"><div class="valor">0</div><div class="rotulo">Falhas / erros</div></div>
+    <div class="metrica"><div class="valor">2</div><div class="rotulo">Defeitos corrigidos</div></div>
+    <div class="metrica"><div class="valor">86%</div><div class="rotulo">Cobertura em serviços</div></div>
+  </div>
+  <p class="lead" style="margin-top:0.9rem;">Status da suíte: <strong>BUILD SUCCESS</strong> — 61 executados, 0 falhas, 0 erros, 0 ignorados. Cobertura geral de 53% (controladores verificados no Postman).</p>
+</section>
+
+<section>
+  <span class="eyebrow blue">Testes</span>
+  <h2 class="titulo-secao">O que falhou e os aprendizados</h2>
+  <div class="grid">
+    <div class="card amber">
+      <h3>Defeito 1 — Alteração de usuário</h3>
+      <p>Ao alterar o nome, o sistema gravava o nome no lugar da senha. <strong>Corrigido:</strong> a senha só muda se uma nova for informada.</p>
+    </div>
+    <div class="card amber">
+      <h3>Defeito 2 — Cálculo de consumo</h3>
+      <p>Ao mudar só as horas, o consumo não recalculava. <strong>Corrigido:</strong> recálculo quando horas ou equipamento mudam.</p>
+    </div>
+  </div>
+  <div class="highlight-box">
+    <strong>Defeito em aberto (IDOR):</strong> com token válido, um usuário conseguia acessar dados de outro. <strong>Plano de correção:</strong> validar em cada operação se o ID pertence ao usuário do token, com teste de regressão.
+  </div>
+  <p class="nota">Aprendizado: os testes viraram especificação. Cada defeito corrigido deixou um teste de regressão.</p>
+</section>
+
+<!-- ══════════ BLOCO 2: ARQUITETURA ══════════ -->
+<section class="divisor" id="arquitetura">
+  <p class="num-parte">BLOCO 2</p>
+  <h1>Arquitetura &amp; Implementação</h1>
+  <p>Como foi construído e onde roda.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Arquitetura</span>
+  <h2 class="titulo-secao">Stack tecnológica real</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Backend</h3>
+      <p>
+        <span class="stack-badge">Java 21</span>
+        <span class="stack-badge">Spring Boot 3.5</span>
+        <span class="stack-badge">Spring Security</span>
+        <span class="stack-badge">JWT (jjwt)</span>
+        <span class="stack-badge">Flyway</span>
+        <span class="stack-badge">Maven</span>
+      </p>
+    </div>
+    <div class="card lime">
+      <h3>Frontend</h3>
+      <p>
+        <span class="stack-badge">React 18</span>
+        <span class="stack-badge">Vite 5</span>
+        <span class="stack-badge">React Router</span>
+        <span class="stack-badge">Chart.js</span>
+        <span class="stack-badge">jsPDF</span>
+        <span class="stack-badge">html2canvas</span>
+      </p>
+    </div>
+    <div class="card amber">
+      <h3>Dados &amp; Qualidade</h3>
+      <p>
+        <span class="stack-badge">PostgreSQL</span>
+        <span class="stack-badge">H2 (testes)</span>
+        <span class="stack-badge">JUnit 5</span>
+        <span class="stack-badge">Mockito</span>
+        <span class="stack-badge">JaCoCo</span>
+        <span class="stack-badge">Swagger/OpenAPI</span>
+      </p>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:0.8rem;">Backend em camadas: <strong>controller → service → repository → model</strong>, com DTOs e migrações versionadas (Flyway).</p>
+</section>
+
+<section>
+  <span class="eyebrow">Arquitetura</span>
+  <h2 class="titulo-secao">Ambiente de implementação</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Camada</th><th>Onde roda</th><th>Observação</th></tr></thead>
+      <tbody>
+        <tr><td>Backend (API REST)</td><td>Nuvem / 2 vCPU, 4 GB RAM</td><td>Spring Boot, HTTPS</td></tr>
+        <tr><td>Frontend (SPA)</td><td>Vercel / Netlify (estáticos)</td><td>Aponta para API via VITE_API_URL</td></tr>
+        <tr><td>Banco de dados</td><td>PostgreSQL gerenciado em nuvem</td><td>Flyway + backup</td></tr>
+        <tr><td>Desenvolvimento</td><td>localhost:8080 · localhost:5500</td><td>H2 nos testes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="nota">Publicação gradual: homologação → beta restrita → produção, com teste de fumaça e plano de rollback.</p>
+</section>
+
+<!-- ══════════ DADOS ══════════ -->
+<section class="divisor" id="dados">
+  <p class="num-parte">BLOCO 3</p>
+  <h1>Dados &amp; Analytics</h1>
+  <p>Como tratamos os dados e o papel futuro do Big Data.</p>
+</section>
+
+<section>
+  <span class="eyebrow blue">Dados</span>
+  <h2 class="titulo-secao">Camada de dados e analytics</h2>
+  <p class="lead">O valor do EcoWatt vem de transformar leituras de consumo em indicadores acionáveis.</p>
+  <div class="pipeline-wrap">
+    <div class="pipeline">
+      <div class="etapa"><h3>Coleta</h3><p>Consumos em kWh e equipamentos via API REST</p></div>
+      <div class="seta">→</div>
+      <div class="etapa"><h3>Armazenamento</h3><p>PostgreSQL com histórico por usuário</p></div>
+      <div class="seta">→</div>
+      <div class="etapa"><h3>Processamento</h3><p>Agregações: total, média, maior/menor, custo</p></div>
+      <div class="seta">→</div>
+      <div class="etapa"><h3>Visualização</h3><p>Dashboard e relatórios (Chart.js, PDF)</p></div>
+    </div>
+  </div>
+  <div class="highlight-box">
+    <strong>Transparência:</strong> todo dado é inserido manualmente pelo usuário e armazenado no PostgreSQL. O volume é perfeitamente tratável por um banco relacional.
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow blue">Dados</span>
+  <h2 class="titulo-secao">Big Data: foco em comportamento</h2>
+  <p class="lead"><strong>Hoje não usamos Big Data</strong> — o PostgreSQL resolve. Se a base crescer, o valor estaria em entender o <strong>comportamento de consumo das pessoas</strong>.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Aplicação (futura)</th><th>O que faria</th></tr></thead>
+      <tbody>
+        <tr><td>Padrões de consumo</td><td>Identificar hábitos e perfis entre muitos usuários</td></tr>
+        <tr><td>Comparação entre perfis</td><td>"Casas parecidas com a sua gastam X"</td></tr>
+        <tr><td>Detecção de desperdício</td><td>Consumos fora do padrão do próprio usuário</td></tr>
+        <tr><td>Recomendações</td><td>Sugestões com base em perfis semelhantes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="highlight-box">
+    <strong>Transparência:</strong> isso é visão de evolução, não implementação atual. Foco em análise comportamental, não IoT. Para o escopo de hoje, seria sobre-engenharia.
+  </div>
+</section>
+
+<!-- ══════════ NEGÓCIO ══════════ -->
+<section class="divisor" id="negocio">
+  <p class="num-parte">BLOCO 4</p>
+  <h1>Modelo de Negócio</h1>
+  <p>Qual dor resolvemos e como o negócio funciona.</p>
+</section>
+
+<section>
+  <span class="eyebrow amber">Negócio</span>
+  <h2 class="titulo-secao">Proposta de valor e impacto</h2>
+  <div class="two-col">
+    <div>
+      <h3>A dor</h3>
+      <p class="lead">O consumidor só vê o total da fatura em kWh. Não sabe qual aparelho pesa na conta nem como uma compra vai afetar o gasto.</p>
+      <h3 style="margin-top:0.8rem;">O benefício</h3>
+      <p class="lead">Visibilidade clara e simulação do consumo, transformando dados técnicos em decisões do dia a dia.</p>
+    </div>
+    <div>
+      <h3>Impacto que gera valor</h3>
+      <ul>
+        <li><strong>Economia:</strong> identificar desperdícios e reduzir a conta</li>
+        <li><strong>Previsibilidade:</strong> simular antes de comprar um aparelho</li>
+        <li><strong>Consciência:</strong> metas e alertas de consumo</li>
+        <li><strong>Sustentabilidade:</strong> uso responsável de energia (Agenda 2030)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow amber">Negócio</span>
+  <h2 class="titulo-secao">Estrutura do modelo e público-alvo</h2>
+  <div class="grid">
+    <div class="card amber"><h3>Modelo SaaS</h3><p>Acesso web por assinatura, sem instalação.</p></div>
+    <div class="card amber"><h3>Freemium B2C</h3><p>Plano gratuito básico; plano pago com relatórios e previsões.</p></div>
+    <div class="card amber"><h3>B2B</h3><p>Plano para pequenas empresas: múltiplos pontos e relatórios gerenciais.</p></div>
+    <div class="card"><h3>Residências</h3><p>Famílias que querem controlar e reduzir a conta de luz.</p></div>
+    <div class="card lime"><h3>Pequenas empresas</h3><p>Comércios e escritórios que precisam acompanhar o custo de energia.</p></div>
+  </div>
+</section>
+
+<!-- ══════════ GO-TO-MARKET ══════════ -->
+<section class="divisor" id="gtm">
+  <p class="num-parte">BLOCO 5</p>
+  <h1>Estratégia de Comercialização</h1>
+  <p>Como vender, atrair clientes e gerar receita.</p>
+</section>
+
+<section>
+  <span class="eyebrow amber">Go-to-Market</span>
+  <h2 class="titulo-secao">Vendas, canais e monetização</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Estratégia de vendas</h3>
+      <ul>
+        <li>Autosserviço no site (self-service)</li>
+        <li>Venda direta a pequenas empresas</li>
+        <li>Parcerias com cooperativas e lojas de eletro</li>
+      </ul>
+    </div>
+    <div class="card lime">
+      <h3>Atração de clientes</h3>
+      <ul>
+        <li>Marketing de conteúdo sobre economia de energia</li>
+        <li>SEO e redes sociais</li>
+        <li>Indicação (plano gratuito como porta de entrada)</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <h3>Monetização</h3>
+      <ul>
+        <li>Assinatura mensal/anual (plano pago)</li>
+        <li>Plano B2B por nº de pontos</li>
+        <li>Freemium: gratuito → conversão para pago</li>
+      </ul>
+    </div>
+  </div>
+  <div class="highlight-box">
+    <strong>Conexão técnica ↔ negócio:</strong> os testes e a cobertura sustentam a confiabilidade que um SaaS por assinatura exige; os relatórios e previsões dos planos pagos dependem da camada de dados.
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Fechamento</span>
+  <h2 class="titulo-secao">Cobertura do checklist</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Requisito</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Demonstração do protótipo</td><td><span class="tag ok">Coberto</span></td></tr>
+        <tr><td>Casos e resultados de teste</td><td><span class="tag ok">Coberto</span></td></tr>
+        <tr><td>Ambiente de implementação</td><td><span class="tag ok">Coberto</span></td></tr>
+        <tr><td>Ferramentas de dados / Big Data</td><td><span class="tag ok">Coberto</span></td></tr>
+        <tr><td>Proposta de valor, modelo e público-alvo</td><td><span class="tag ok">Coberto</span></td></tr>
+        <tr><td>Vendas, atração e monetização</td><td><span class="tag ok">Coberto</span></td></tr>
+        <tr><td>Impacto que gera valor ao usuário</td><td><span class="tag ok">Coberto</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="capa">
+  <div class="logo-eco">⚡ EcoWatt</div>
+  <h1>Obrigado!</h1>
+  <p class="autores">Alessandro Bento  •  Arthur Campana</p>
+  <p>Projeto Aplicado IV · UniSENAI Santa Catarina · Florianópolis · 2026</p>
+</section>
+
+<button id="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo">↑</button>
+
+<script>
+  // Menu hambúrguer
+  document.getElementById('menu-toggle').addEventListener('click', () => {
+    document.getElementById('nav-links').classList.toggle('open');
+  });
+  function closeMenu() {
+    document.getElementById('nav-links').classList.remove('open');
+  }
+
+  // Barra de progresso + botão topo
+  const bar = document.getElementById('progress-bar');
+  const btn = document.getElementById('top-btn');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const total = document.body.scrollHeight - window.innerHeight;
+    bar.style.width = (total > 0 ? (scrolled / total) * 100 : 0) + '%';
+    btn.style.display = scrolled > 400 ? 'flex' : 'none';
+  });
+</script>
+</body>
+</html>

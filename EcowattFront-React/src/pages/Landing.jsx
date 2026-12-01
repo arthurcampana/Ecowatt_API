@@ -42,6 +42,37 @@ export default function Landing() {
     },
   ];
 
+  const planos = [
+    {
+      nome: "Gratuito",
+      preco: "R$ 0",
+      periodo: "/mês",
+      descricao: "Porta de entrada para organizar e acompanhar sua conta de luz.",
+      destaque: false,
+      cta: "Criar conta gratuita",
+      itens: [
+        "Registro mensal de consumo em kWh",
+        "Dashboard com indicadores e histórico",
+        "Cadastro de equipamentos",
+        "Metas e alertas de consumo",
+      ],
+    },
+    {
+      nome: "Premium",
+      preco: "R$ 9,90",
+      periodo: "/mês",
+      descricao: "Antecipe gastos e tome decisões antes da fatura fechar.",
+      destaque: true,
+      cta: "Começar no Premium",
+      itens: [
+        "Tudo do plano Gratuito",
+        "Previsão de consumo dos próximos meses com IA",
+        "Simulação de impacto de novos equipamentos",
+        "Exportação de relatórios completos em PDF",
+      ],
+    },
+  ];
+
   return (
     <div className="landing">
       {/* Cabeçalho */}
@@ -129,6 +160,49 @@ export default function Landing() {
               </div>
               <h3>{r.titulo}</h3>
               <p>{r.texto}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Planos e Preços */}
+      <section className="landing-precos" id="precos">
+        <h2>Planos simples e transparentes</h2>
+        <p className="landing-precos-sub">
+          Comece gratuitamente e desbloqueie previsão com IA, simulador e
+          relatórios em PDF quando precisar.
+        </p>
+
+        <div className="landing-precos-grid">
+          {planos.map((plano) => (
+            <article
+              key={plano.nome}
+              className={`landing-plano ${plano.destaque ? "destaque" : ""}`}
+            >
+              {plano.destaque && (
+                <span className="landing-plano-badge">Recomendado</span>
+              )}
+              <h3>{plano.nome}</h3>
+              <div className="landing-plano-valor">
+                <strong>{plano.preco}</strong>
+                <span>{plano.periodo}</span>
+              </div>
+              <p className="landing-plano-desc">{plano.descricao}</p>
+
+              <ul className="landing-plano-lista">
+                {plano.itens.map((item) => (
+                  <li key={item}>
+                    <span className="landing-plano-check">✓</span> {item}
+                  </li>
+                ))}
+              </ul>
+
+              <Link
+                to={autenticado ? "/dashboard" : "/cadastro"}
+                className={`landing-btn grande ${plano.destaque ? "" : "secundario"}`}
+              >
+                {autenticado ? "Acessar painel" : plano.cta}
+              </Link>
             </article>
           ))}
         </div>

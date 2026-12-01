@@ -24,3 +24,5 @@ Thumbs.db
 # Arquivos de lock temporarios do Microsoft Word
 ~$*.docx
 ~$*.doc
+
+tmp/
