@@ -1577,3 +1577,19 @@ html[data-theme="dark"] .dash-welcome-btn.primario {
 html[data-theme="dark"] .tipo-grafico-toggle button.ativo {
   color: #052e16;
 }
+
+/* Badge "último período" — aparece no subtítulo do dashboard quando o mês
+   atual ainda não tem dados e o sistema recuou para o último mês com registro */
+.dash-badge-periodo {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--c-brand);
+  background: var(--c-brand-soft);
+  border: 1px solid var(--c-brand);
+  border-radius: 999px;
+  padding: 0.1em 0.65em;
+  margin-left: 0.4em;
+  vertical-align: middle;
+  opacity: 0.85;
+}

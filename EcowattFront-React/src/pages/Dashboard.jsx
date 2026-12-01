@@ -143,7 +143,22 @@ export default function Dashboard() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [usuario.id]);
 
-  const mesAtual = new Date().getMonth();
+  // Usa o mês do calendário se já houver dado; caso contrário, recua para o
+  // último mês com registro. Assim o dashboard nunca mostra "0,00 kWh" só
+  // porque o usuário ainda não inseriu a fatura do mês atual.
+  const mesCalendario = new Date().getMonth();
+  const mesAtual = consumoMes[mesCalendario] > 0
+    ? mesCalendario
+    : (() => {
+        // procura de trás pra frente o último mês com valor > 0
+        for (let i = mesCalendario - 1; i >= 0; i--) {
+          if (consumoMes[i] > 0) return i;
+        }
+        return mesCalendario; // nenhum dado ainda: mantém o mês atual
+      })();
+
+  // Badge "último período" aparece quando recuamos um mês
+  const exibindoMesAnterior = mesAtual < mesCalendario;
 
   // Metricas: mes atual, media mensal, total do ano e variacao vs. mes anterior.
   const { totalMesAtual, mediaMensal, totalAno, variacao } = useMemo(() => {
@@ -293,7 +308,14 @@ export default function Dashboard() {
     <div className="dash">
       <div className="dash-head">
         <h1>Olá{primeiroNome ? `, ${primeiroNome}` : ""}</h1>
-        <p>Resumo do seu consumo de energia — {nomeMesAtual}</p>
+        <p>
+          Resumo do seu consumo de energia — {nomeMesAtual}
+          {exibindoMesAnterior && (
+            <span className="dash-badge-periodo" title="O mês atual ainda não tem registros. Exibindo o último período com dados.">
+              {" "}último período
+            </span>
+          )}
+        </p>
       </div>
 
       {mensagem && <div className={mensagem.tipo}>{mensagem.texto}</div>}
