@@ -11,4 +11,8 @@ export const usuarioService = {
   buscar: (id) => api.get(`/usuario/buscar/${id}`),
 
   alterar: (id, dados) => api.put(`/usuario/alterar/${id}`, dados),
+
+  // Exclusao da conta (LGPD): remove o usuario e todos os dados pessoais
+  // vinculados (consumos, configuracoes, equipamentos, previsoes e eventos).
+  remover: (id) => api.delete(`/usuario/excluir/${id}`),
 };

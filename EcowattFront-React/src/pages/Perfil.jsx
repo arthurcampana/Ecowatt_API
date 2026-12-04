@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useUI } from "../context/UIContext.jsx";
 import { usuarioService } from "../api/usuarioService.js";
@@ -25,8 +26,9 @@ const ROTULO_FORCA = ["", "Fraca", "Razoável", "Boa", "Forte"];
 // (informacoes pessoais / seguranca). Toda a comunicacao com a API foi mantida
 // do fluxo anterior; apenas separada em duas submissoes.
 export default function Perfil() {
-  const { usuario, atualizarUsuario } = useAuth();
+  const { usuario, atualizarUsuario, logout } = useAuth();
   const { toast } = useUI();
+  const navigate = useNavigate();
 
   const [nome, setNome] = useState("");
   const [nomeOriginal, setNomeOriginal] = useState("");
@@ -39,6 +41,27 @@ export default function Perfil() {
 
   const [salvandoDados, setSalvandoDados] = useState(false);
   const [salvandoSenha, setSalvandoSenha] = useState(false);
+
+  // Exclusao de conta: modal proprio com confirmacao por digitacao de "EXCLUIR".
+  const PALAVRA_CONFIRMACAO = "EXCLUIR";
+  const [modalExcluirAberto, setModalExcluirAberto] = useState(false);
+  const [confirmacaoExclusao, setConfirmacaoExclusao] = useState("");
+  const [excluindoConta, setExcluindoConta] = useState(false);
+  const podeExcluir =
+    confirmacaoExclusao.trim().toUpperCase() === PALAVRA_CONFIRMACAO;
+
+  function abrirModalExcluir() {
+    setConfirmacaoExclusao("");
+    setModalExcluirAberto(true);
+  }
+
+  function fecharModalExcluir() {
+    if (excluindoConta) {
+      return;
+    }
+    setModalExcluirAberto(false);
+    setConfirmacaoExclusao("");
+  }
 
   useEffect(() => {
     let ativo = true;
@@ -128,6 +151,26 @@ export default function Perfil() {
     }
   }
 
+  // Exclusao da conta (LGPD): remove o usuario e todos os seus dados pessoais.
+  // A confirmacao e o proprio modal, onde o usuario digita "EXCLUIR". Apos
+  // excluir, encerra a sessao e volta para o login.
+  async function excluirConta() {
+    if (!podeExcluir || excluindoConta) {
+      return;
+    }
+
+    try {
+      setExcluindoConta(true);
+      await usuarioService.remover(usuario.id);
+      toast("Conta excluída. Seus dados foram removidos.", "sucesso");
+      logout();
+      navigate("/login", { replace: true });
+    } catch (error) {
+      toast(error?.message || "Erro ao excluir a conta.", "erro");
+      setExcluindoConta(false);
+    }
+  }
+
   const iniciais = (nome || usuario?.nome || "?")
     .split(" ")
     .map((p) => p[0])
@@ -149,6 +192,15 @@ export default function Perfil() {
           <h3>{nome || usuario?.nome}</h3>
           <span>{email}</span>
         </div>
+        <button
+          type="button"
+          className="perfil-excluir-link"
+          data-evento="perfil_excluir_conta"
+          onClick={abrirModalExcluir}
+        >
+          <Icon name="alert-circle" size={16} />
+          Excluir conta
+        </button>
       </div>
 
       <div className="perfil-grid">
@@ -292,6 +344,68 @@ export default function Perfil() {
           </form>
         </section>
       </div>
+
+      {/* Modal de exclusao de conta (LGPD) */}
+      {modalExcluirAberto && (
+        <div
+          className="perfil-modal-overlay"
+          onClick={fecharModalExcluir}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-excluir-titulo"
+        >
+          <div
+            className="perfil-modal-caixa"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 id="modal-excluir-titulo" className="modal-titulo-perigo">
+              <Icon name="alert-circle" size={20} />
+              Excluir minha conta
+            </h2>
+
+            <p className="perfil-perigo-aviso">
+              Esta ação é <strong>permanente</strong>. Sua conta e todos os seus
+              dados (consumos, equipamentos, configurações e previsões) serão
+              apagados e não poderão ser recuperados.
+            </p>
+
+            <div className="campo">
+              <label className="form-label" htmlFor="confirmarExclusao">
+                Para confirmar, digite <strong>EXCLUIR</strong> abaixo.
+              </label>
+              <input
+                id="confirmarExclusao"
+                type="text"
+                className="form-control"
+                value={confirmacaoExclusao}
+                onChange={(e) => setConfirmacaoExclusao(e.target.value)}
+                placeholder="EXCLUIR"
+                autoComplete="off"
+                autoFocus
+              />
+            </div>
+
+            <div className="perfil-modal-acoes">
+              <button
+                type="button"
+                className="perfil-btn-cancelar"
+                onClick={fecharModalExcluir}
+                disabled={excluindoConta}
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                className="btn-excluir-conta"
+                onClick={excluirConta}
+                disabled={!podeExcluir || excluindoConta}
+              >
+                {excluindoConta ? "Excluindo..." : "Excluir conta"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

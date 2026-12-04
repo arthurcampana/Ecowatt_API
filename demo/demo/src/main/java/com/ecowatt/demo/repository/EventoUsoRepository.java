@@ -18,6 +18,10 @@ public interface EventoUsoRepository extends JpaRepository<EventoUso, Long> {
     @Transactional
     long deleteByTipoEvento(String tipoEvento);
 
+    /** Remove todos os eventos de uso de um usuario (exclusao da conta - LGPD). */
+    @Modifying
+    long deleteByUsuarioId(Long usuarioId);
+
     /**
      * Ranking de endpoints mais usados: agrupa os eventos por endpoint + método
      * e conta quantas vezes cada um foi acessado, do mais usado para o menos usado.

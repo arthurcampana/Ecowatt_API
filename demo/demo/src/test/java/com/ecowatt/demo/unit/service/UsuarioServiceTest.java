@@ -4,6 +4,11 @@ import com.ecowatt.demo.dto.UsuarioRequestDTO;
 import com.ecowatt.demo.dto.UsuarioResponseDTO;
 import com.ecowatt.demo.dto.UsuarioUpdateDTO;
 import com.ecowatt.demo.model.Usuario;
+import com.ecowatt.demo.repository.ConfiguracaoRepository;
+import com.ecowatt.demo.repository.ConsumoRepository;
+import com.ecowatt.demo.repository.EquipamentoUsuarioRepository;
+import com.ecowatt.demo.repository.EventoUsoRepository;
+import com.ecowatt.demo.repository.PrevisaoConsumoRepository;
 import com.ecowatt.demo.repository.UsuarioRepository;
 import com.ecowatt.demo.service.UsuarioService;
 import org.junit.jupiter.api.DisplayName;
@@ -33,6 +38,21 @@ class UsuarioServiceTest {
 
     @Mock
     private PasswordEncoder passwordEncoder;
+
+    @Mock
+    private ConsumoRepository consumoRepository;
+
+    @Mock
+    private ConfiguracaoRepository configuracaoRepository;
+
+    @Mock
+    private EquipamentoUsuarioRepository equipamentoUsuarioRepository;
+
+    @Mock
+    private PrevisaoConsumoRepository previsaoConsumoRepository;
+
+    @Mock
+    private EventoUsoRepository eventoUsoRepository;
 
     @InjectMocks
     private UsuarioService usuarioService;
@@ -64,13 +84,21 @@ class UsuarioServiceTest {
     }
 
     @Test
-    @DisplayName("excluirUsuario deve remover quando o id existe")
-    void excluirUsuario_quandoIdExiste_deveRetornarTrue() {
+    @DisplayName("excluirUsuario deve remover o usuario e todos os dados pessoais vinculados (LGPD)")
+    void excluirUsuario_quandoIdExiste_deveRemoverUsuarioEDadosVinculados() {
         when(usuarioRepository.existsById(1L)).thenReturn(true);
 
         boolean resultado = usuarioService.excluirUsuario(1L);
 
         assertThat(resultado).isTrue();
+        // LGPD: a exclusao da conta tem de apagar o usuario E seus dados
+        // pessoais (consumos, configuracoes, equipamentos, previsoes e eventos),
+        // cumprindo o que os Termos de Uso prometem.
+        verify(eventoUsoRepository).deleteByUsuarioId(1L);
+        verify(previsaoConsumoRepository).deleteByUsuarioId(1L);
+        verify(consumoRepository).deleteByUsuarioId(1L);
+        verify(configuracaoRepository).deleteByUsuarioId(1L);
+        verify(equipamentoUsuarioRepository).deleteByUsuarioId(1L);
         verify(usuarioRepository).deleteById(1L);
     }
 
@@ -83,6 +111,9 @@ class UsuarioServiceTest {
 
         assertThat(resultado).isFalse();
         verify(usuarioRepository, never()).deleteById(99L);
+        // Id inexistente: nada deve ser apagado nos repositorios filhos.
+        verify(eventoUsoRepository, never()).deleteByUsuarioId(99L);
+        verify(consumoRepository, never()).deleteByUsuarioId(99L);
     }
 
     @Test

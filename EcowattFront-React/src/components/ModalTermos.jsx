@@ -77,8 +77,9 @@ export default function ModalTermos({ aberto, aoFechar }) {
           <p>
             Ao criar uma conta e marcar o aceite, você declara que leu e
             concorda com estes termos. O momento e a versão do seu aceite ficam
-            registrados, conforme exige a LGPD.
-          </p>
+            registrados, conforme exige a LGPD. Você pode revogar o
+            consentimento a qualquer momento excluindo a sua conta, o que apaga
+    algo   </p>
         </div>
 
         <div className="modal-rodape">
