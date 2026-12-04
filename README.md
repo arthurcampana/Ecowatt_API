@@ -49,8 +49,9 @@ O EcoWatt foi desenvolvido para auxiliar usuários no acompanhamento do consumo 
 ## Usuários
 - Cadastro, login e autenticação JWT
 - **Consentimento LGPD no cadastro**: a conta só é criada com o aceite dos Termos de Uso e da Política de Privacidade (checkbox obrigatório). O momento e a versão do aceite ficam registrados no banco, para comprovação (passo de adequação à LGPD).
+- **Exclusão de conta (LGPD)**: pela tela de Perfil o usuário pode excluir a própria conta (com confirmação). A exclusão remove o usuário e **todos os seus dados pessoais** em cascata (consumos, configurações, equipamentos, previsões e eventos de uso), cumprindo o direito de eliminação dos dados.
 - Perfil e configurações
-- **Controle de acesso por papel (RBAC)**: cada usuário tem um papel `USER` (padrão) ou `ADMIN`. Recursos de análise de uso — a página `/analytics` e o mapa de calor de cliques — são restritos a administradores; o restante do sistema é comum a todos os usuários logados.
+- **Controle de acesso por papel (RBAC)**: cada usuário tem um papel `USER` (padrão) ou `ADMIN`. Recursos de análise de uso, a página `/analytics` e o mapa de calor de cliques, são restritos a administradores; o restante do sistema é comum a todos os usuários logados.
 - **Controle de acesso por dono do dado**: cada usuário só acessa os próprios consumos, equipamentos, configuração e previsão; tentar ler ou alterar dados de outro usuário retorna `403`. O `ADMIN` acessa os dados de todos.
 
 ## Equipamentos
@@ -82,7 +83,20 @@ Camada que registra **como a aplicação é usada**:
 
 - **Cliques por página**: ranking de cliques agrupado por rota do front (onde o usuário clica em cada tela).
 
-A coleta de eventos (acessos e cliques) acontece para **todos** os usuários logados. Já a **visualização** — a rota `/analytics` do app e os endpoints de leitura `GET /metricas/*` — é restrita a administradores (`ADMIN`).
+A coleta de eventos (acessos e cliques) acontece para **todos** os usuários logados. Já a **visualização**, a rota `/analytics` do app e os endpoints de leitura `GET /metricas/*`, é restrita a administradores (`ADMIN`).
+
+## Acessibilidade
+Widget de acessibilidade presente em todas as telas, por meio de um **botão flutuante arrastável** (a posição é salva no navegador). O painel oferece preferências reais, persistidas localmente e aplicadas a toda a interface:
+
+- **Tamanho do texto** (90% a 140%)
+- **Alto contraste**
+- **Fonte para dislexia** (família de alta legibilidade)
+- **Destacar links**
+- **Mais espaçamento** entre linhas, letras e palavras
+- **Cursor grande**
+- **Reduzir animações**
+
+Como base de acessibilidade, o app também traz **foco visível por teclado** (`:focus-visible`) e respeita a preferência de sistema `prefers-reduced-motion`.
 
 ---
 
@@ -100,7 +114,7 @@ Ecowatt_API/
 │   │   ├── model/             # Entidades JPA (inclui EventoUso)
 │   │   ├── repository/        # Spring Data repositories
 │   │   └── service/           # Regras de negócio (inclui AnalyticsService)
-│   ├── src/main/resources/db/migration/   # Flyway (V1..V6; V4 = papel/role + seed admin; V5 = previsao_consumo; V6 = consentimento LGPD)
+│   ├── src/main/resources/db/migration/   # Flyway (V1..V7; V4 = papel/role + seed admin; V5 = previsao_consumo; V6 = consentimento LGPD; V7 = exclusao de conta em cascata)
 │   ├── Dockerfile
 │   └── pom.xml
 │
@@ -108,7 +122,7 @@ Ecowatt_API/
 │   ├── src/
 │   │   ├── api/               # Clients HTTP (apiClient, *Service)
 │   │   ├── components/        # Layout, Sidebar, Icon, HeatmapOverlay via metricas/
-│   │   ├── context/           # AuthContext, ThemeContext, UIContext
+│   │   ├── context/           # AuthContext, ThemeContext, UIContext, AccessibilityContext
 │   │   ├── charts/            # Registro e tema do Chart.js
 │   │   ├── metricas/          # tracker, useClickTracking, HeatmapOverlay
 │   │   └── pages/             # Telas (inclui Analytics.jsx)
@@ -142,23 +156,24 @@ Ecowatt_API/
 # API REST (principais rotas)
 
 ## Públicas
-- `POST /usuario/add` — cadastro (novo usuário recebe papel `USER`)
-- `POST /usuario/login` — login (retorna o token JWT e o papel do usuário)
-- `POST /demo/popular/{usuarioId}` — popula dados de demonstração
+- `POST /usuario/add`, cadastro (novo usuário recebe papel `USER`)
+- `POST /usuario/login`, login (retorna o token JWT e o papel do usuário)
+- `POST /demo/popular/{usuarioId}`, popula dados de demonstração
 
 ## Autenticadas (exigem `Authorization: Bearer <token>`)
+- `DELETE /usuario/excluir/{id}`, exclui a própria conta e todos os dados pessoais vinculados (o usuário só pode excluir a si mesmo; `ADMIN` pode excluir qualquer um)
 - `GET/POST/PUT/DELETE /consumo/**`
 - `GET/POST/PUT/DELETE /equipamentos/**`, `/equipamento-usuario/**`
 - `GET/POST/PUT/DELETE /configuracao/**`
 - **Métricas:**
-  - `POST /metricas/evento-clique` — registra um clique (qualquer usuário logado)
+  - `POST /metricas/evento-clique`, registra um clique (qualquer usuário logado)
 
 ## Somente administradores (`ROLE_ADMIN`)
 Os endpoints de **leitura** de métricas retornam `403` para usuários comuns:
-- `GET /metricas/mapa-calor` — acessos por dia × hora
+- `GET /metricas/mapa-calor`, acessos por dia × hora
 - `GET /metricas/endpoints-mais-usados`
 - `GET /metricas/cliques-mais-usados`
-- `GET /metricas/cliques-por-pagina` — cliques agrupados por página
+- `GET /metricas/cliques-por-pagina`, cliques agrupados por página
 
 Documentação interativa: `http://localhost:8080/swagger-ui.html`
 
@@ -180,12 +195,12 @@ calor para quem não é admin (e bloqueia a rota `/analytics` por URL).
 
 **Autorização por dono do dado:** além do papel, cada endpoint que recebe um ID
 verifica se o recurso pertence ao usuário do token (ver `config/ControleAcesso`).
-Um usuário comum que tente ler, alterar ou apagar dados de outro — ou criar
-registros em nome de outro — recebe `403`. As listagens globais (`/usuario/buscar`,
+Um usuário comum que tente ler, alterar ou apagar dados de outro, ou criar
+registros em nome de outro, recebe `403`. As listagens globais (`/usuario/buscar`,
 `/consumo/listar`, `/configuracao/listar`) são exclusivas do `ADMIN`.
 
 **Usuário administrador padrão:** a migração `V4` cria automaticamente, no primeiro
-start (banco novo), um admin de demonstração — e-mail `admin@ecowatt.com`, senha
+start (banco novo), um admin de demonstração, e-mail `admin@ecowatt.com`, senha
 `admin123` (hash BCrypt). Troque essas credenciais fora de um contexto acadêmico.
 
 O segredo do JWT é configurável por variável de ambiente (`JWT_SECRET`).
@@ -193,9 +208,11 @@ O segredo do JWT é configurável por variável de ambiente (`JWT_SECRET`).
 **Privacidade e consentimento (LGPD):** o cadastro exige o aceite dos Termos de
 Uso e da Política de Privacidade; sem o aceite, a conta não é criada. O sistema
 registra quando e qual versão dos termos o usuário aceitou (`termos_aceitos_em`,
-`termos_versao`), para poder comprovar o consentimento — conforme a Lei nº
-13.709/2018. É um passo de adequação à LGPD, não uma declaração de conformidade
-plena.
+`termos_versao`), para poder comprovar o consentimento, conforme a Lei nº
+13.709/2018. O usuário também pode **exercer o direito de eliminação**: excluir a
+conta pela tela de Perfil remove, em cascata, todos os seus dados pessoais
+(migração `V7` + exclusão transacional no backend). É um passo de adequação à
+LGPD, não uma declaração de conformidade plena.
 
 ---
 
@@ -204,7 +221,7 @@ plena.
 Há três formas. Escolha uma. **Todas usam Docker** para o banco/serviços, de modo
 que o pipeline PySpark lê o mesmo banco que o app alimenta.
 
-## Opção 1 — Script (Windows, mais simples)
+## Opção 1, Script (Windows, mais simples)
 
 Com o Docker Desktop aberto, dê dois cliques em **`iniciar-ecowatt.bat`**. Ele sobe
 o stack completo via Docker Compose (postgres + backend + frontend + spark, este
@@ -214,7 +231,7 @@ o stack completo via Docker Compose (postgres + backend + frontend + spark, este
 
 Acesse **http://localhost:5500**.
 
-## Opção 2 — Docker Compose (direto)
+## Opção 2, Docker Compose (direto)
 
 Com o Docker Desktop aberto, na raiz do projeto:
 
@@ -224,7 +241,7 @@ docker compose up --build
 
 Front em `http://localhost:5500`, API em `http://localhost:8080`. Detalhes em **DOCKER.md**.
 
-## Opção 3 — Manual (sem Docker)
+## Opção 3, Manual (sem Docker)
 
 **Backend** (precisa de PostgreSQL rodando; credenciais em `application.properties` ou via variáveis de ambiente `SPRING_DATASOURCE_*`):
 
@@ -264,13 +281,13 @@ Ou dê dois cliques em **`rodar-testes.bat`**.
 
 A pasta `spark/` tem dois usos, ambos em PySpark:
 
-## Previsão de consumo — automática
+## Previsão de consumo, automática
 O serviço `spark` do Docker Compose sobe junto com o app e roda `previsao.py` em
 loop, recalculando a previsão a cada 30s (variável `INTERVALO_PREVISAO`). Depois
 de registrar consumo ou popular dados, **recarregue a página** e a previsão
-aparece no Dashboard em até meio minuto — sem rodar nenhum comando.
+aparece no Dashboard em até meio minuto, sem rodar nenhum comando.
 
-## Analytics (mapa de calor e rankings) — sob demanda
+## Analytics (mapa de calor e rankings), sob demanda
 As camadas bronze → prata → ouro leem os eventos de uso do Postgres e os refinam,
 demonstrando tratamento de dados distribuído. Dependem da tabela `evento_uso`, então
 rodam **sob demanda**, num profile separado:
