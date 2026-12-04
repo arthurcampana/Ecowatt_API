@@ -1,0 +1,274 @@
+/* ============================================================
+   Acessibilidade: widget flutuante + efeitos globais das opcoes
+   ============================================================ */
+
+/* ---------- Botao flutuante ("bolinha") ---------- */
+.a11y-fab {
+  position: fixed;
+  /* left/top vem via style inline (posicao arrastavel) */
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 50%;
+  background: #1d4ed8;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  z-index: 2000;
+  transition: background 0.15s;
+}
+.a11y-fab:active {
+  cursor: grabbing;
+}
+.a11y-fab:hover {
+  background: #1e40af;
+  transform: scale(1.06);
+}
+
+/* ---------- Backdrop (clique fora) ---------- */
+.a11y-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: transparent;
+}
+
+/* ---------- Painel ---------- */
+.a11y-painel {
+  position: fixed;
+  /* left/right/top/bottom vem via style inline (acompanha a bolinha) */
+  width: 290px;
+  max-height: 80vh;
+  overflow-y: auto;
+  max-width: calc(100vw - 40px);
+  background: var(--c-surface, #fff);
+  color: var(--c-text, #111);
+  border: 1px solid var(--c-border, #e5e7eb);
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+  padding: 1rem 1.1rem 1.2rem;
+  z-index: 2001;
+}
+.a11y-painel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+.a11y-painel-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--c-text, #111);
+}
+.a11y-fechar {
+  border: none;
+  background: transparent;
+  color: var(--c-text-suave, #6b7280);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 8px;
+  display: flex;
+}
+.a11y-fechar:hover {
+  background: var(--c-surface-2, #f3f4f6);
+}
+
+/* ---------- Grupo: tamanho da fonte ---------- */
+.a11y-grupo {
+  margin-bottom: 0.9rem;
+}
+.a11y-rotulo {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+  color: var(--c-text, #111);
+}
+.a11y-fonte-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.a11y-fonte-ctrl button {
+  flex: 1;
+  padding: 0.5rem 0;
+  font-weight: 700;
+  border: 1px solid var(--c-border, #d1d5db);
+  background: var(--c-surface-2, #f8fafc);
+  color: var(--c-text, #111);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.a11y-fonte-ctrl button:hover:not(:disabled) {
+  border-color: #1d4ed8;
+}
+.a11y-fonte-ctrl button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.a11y-fonte-valor {
+  min-width: 3.2em;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Opcoes (toggles) ---------- */
+.a11y-opcao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0;
+  font-size: 0.92rem;
+  cursor: pointer;
+  border-top: 1px solid var(--c-border, #eef0f2);
+}
+.a11y-opcao input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #1d4ed8;
+}
+
+/* ---------- Restaurar ---------- */
+.a11y-restaurar {
+  margin-top: 0.8rem;
+  width: 100%;
+  padding: 0.55rem;
+  border: 1px solid var(--c-border, #d1d5db);
+  background: transparent;
+  color: var(--c-text, #111);
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.a11y-restaurar:hover:not(:disabled) {
+  background: var(--c-surface-2, #f3f4f6);
+}
+.a11y-restaurar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.a11y-dica {
+  margin: 0.8rem 0 0;
+  font-size: 0.72rem;
+  color: var(--c-text-suave, #6b7280);
+  text-align: center;
+}
+
+/* ============================================================
+   Efeitos globais acionados pelos atributos no <html>
+   ============================================================ */
+
+/* ---------- Fonte mais legivel (apoio a dislexia) ----------
+   Troca a familia por uma fonte de alta legibilidade disponivel no sistema,
+   com fallback seguro, e reforca o espacamento entre letras. */
+html[data-fonte-legivel="sim"],
+html[data-fonte-legivel="sim"] body {
+  font-family: "Atkinson Hyperlegible", Verdana, Tahoma, "Trebuchet MS",
+    sans-serif !important;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Destacar links ----------
+   Links sempre sublinhados e com cor/realce fortes, para nao depender so da cor. */
+html[data-destacar-links="sim"] a {
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+  font-weight: 700 !important;
+  color: #1d4ed8 !important;
+}
+html[data-destacar-links="sim"][data-theme="dark"] a,
+html[data-destacar-links="sim"][data-contrast="alto"] a {
+  color: #ffd400 !important;
+}
+
+/* ---------- Mais espacamento no texto ---------- */
+html[data-espacamento="amplo"] p,
+html[data-espacamento="amplo"] li,
+html[data-espacamento="amplo"] span,
+html[data-espacamento="amplo"] a,
+html[data-espacamento="amplo"] label,
+html[data-espacamento="amplo"] td,
+html[data-espacamento="amplo"] th {
+  line-height: 1.9 !important;
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.1em !important;
+}
+
+/* ---------- Cursor grande ---------- */
+html[data-cursor="grande"],
+html[data-cursor="grande"] * {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'><path d='M3 2l7 18 2.5-7.5L20 10z' fill='white' stroke='black' stroke-width='1.5' stroke-linejoin='round'/></svg>") 2 2, auto;
+}
+
+/* ---------- Alto contraste ----------
+   Sobrescreve as variaveis de tema (--c-*) para maxima legibilidade e
+   reforca bordas/foco. Vale para tema claro e escuro. */
+html[data-contrast="alto"] {
+  --c-bg: #000000;
+  --c-surface: #000000;
+  --c-surface-2: #0a0a0a;
+  --c-text: #ffffff;
+  --c-text-suave: #f0f0f0;
+  --c-brand: #ffff00;
+  --c-brand-soft: #333300;
+  --c-border: #ffffff;
+}
+html[data-contrast="alto"] body {
+  background: #000;
+  color: #fff;
+}
+/* garante contorno visivel em elementos interativos no modo alto contraste */
+html[data-contrast="alto"] a,
+html[data-contrast="alto"] button,
+html[data-contrast="alto"] input,
+html[data-contrast="alto"] select,
+html[data-contrast="alto"] textarea {
+  border: 1px solid #fff;
+}
+html[data-contrast="alto"] .a11y-fab {
+  background: #000;
+  border: 2px solid #ff0;
+  color: #ff0;
+}
+
+/* ---------- Reduzir animacoes ----------
+   Desliga transicoes e animacoes quando o usuario pede, ou quando o
+   sistema operacional sinaliza prefers-reduced-motion. */
+html[data-reduzir-anim="sim"] *,
+html[data-reduzir-anim="sim"] *::before,
+html[data-reduzir-anim="sim"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Foco visivel por teclado (base de acessibilidade) ----------
+   Anel de foco claro para quem navega por teclado, sem poluir o clique
+   de mouse (usa :focus-visible). */
+:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+html[data-contrast="alto"] :focus-visible {
+  outline-color: #ff0;
+}

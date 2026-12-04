@@ -11,9 +11,11 @@ import Relatorios from "./pages/Relatorios.jsx";
 import Analytics from "./pages/Analytics.jsx";
 import Layout from "./components/Layout.jsx";
 import RotaProtegida from "./components/RotaProtegida.jsx";
+import WidgetAcessibilidade from "./components/WidgetAcessibilidade.jsx";
 
 export default function App() {
   return (
+    <>
     <Routes>
       {/* Rotas publicas */}
       <Route path="/" element={<Landing />} />
@@ -47,5 +49,9 @@ export default function App() {
       {/* Qualquer rota desconhecida cai no inicio */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+
+    {/* Widget de acessibilidade: presente em todas as telas */}
+    <WidgetAcessibilidade />
+    </>
   );
 }
