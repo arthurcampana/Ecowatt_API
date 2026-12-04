@@ -275,24 +275,37 @@ public class DemoController {
 
         }
 
+        // Histórico de 14 meses (do mais antigo ao mês atual). Valores em kWh
+        // calibrados para uma residência da região Sul (Florianópolis): pico no
+        // verão (jan/fev) por conta do ar-condicionado, vale no inverno
+        // (jun/jul), com leve tendência de alta ao longo do ano e pequena
+        // variação mês a mês. Base realista: EPE/Procel apontam ~260-273 kWh/mês
+        // no Sul, maior no verão que no inverno.
+        // O índice 0 é o mês mais antigo; o último é o mês corrente (incompleto),
+        // que a previsão de IA descarta, deixando 13 meses completos — acima dos
+        // 12 meses necessários para o modelo ligar a sazonalidade anual.
         double[] consumos = {
 
-                352,
-                339,
-                305,
-                288,
-                279,
-                291,
-                307,
-                301,
-                276,
-                269,
-                281,
-                319
+                268,  // primavera
+                286,  // início do verão
+                292,  // verão (pico)
+                299,  // verão (pico)
+                292,  // fim do verão
+                288,  // outono ameno
+                272,  // esfriando
+                260,  // inverno
+                252,  // inverno (vale)
+                245,  // inverno (vale)
+                253,  // fim do inverno
+                262,  // primavera
+                280,  // esquentando
+                292   // mês atual (incompleto, descartado pela previsão)
 
         };
 
-        for(int i=11;i>=0;i--){
+        int totalMeses = consumos.length;
+
+        for(int i=totalMeses-1;i>=0;i--){
 
             Consumo consumo = new Consumo();
 
@@ -312,7 +325,7 @@ public class DemoController {
 
             consumo.setConsumoKwh(
 
-                    consumos[11-i]
+                    consumos[(totalMeses-1)-i]
 
             );
 
