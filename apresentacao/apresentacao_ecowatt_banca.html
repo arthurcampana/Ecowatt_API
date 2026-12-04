@@ -289,6 +289,18 @@
     .shot.sem-img { min-height:3em; }
     .shot.sem-img img { display:none; }
     .shot.sem-img figcaption::before { content:"print pendente ,  tmp/ (nome do arquivo acima)"; display:block; font-weight:400; font-style:italic; color:var(--eco-amber); margin-bottom:0.3em; }
+
+    /* --- Logo-hero (apresentação da solução) --- */
+    .logo-hero {
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; gap:0.25em;
+      background:linear-gradient(150deg,#0a2316 0%,#14532d 60%,#166534 120%);
+      border-radius:20px; padding:1.6em 1em; box-shadow:0 8px 28px rgba(0,0,0,0.45);
+    }
+    .logo-hero .mark { width:3.4em; height:3.4em; color:var(--eco-lime); }
+    .logo-hero .word { font-size:2.1em; font-weight:800; color:#fff; letter-spacing:-0.01em; line-height:1; }
+    .logo-hero .tag-sol { font-size:0.72em; color:var(--eco-lime); font-weight:700; margin-top:0.2em; }
+    .logo-hero p { font-size:0.62em; color:rgba(255,255,255,0.85); margin:0.35em 0 0; max-width:14em; line-height:1.4; }
   </style>
 </head>
 <body style="background:#0f172a;">
@@ -414,48 +426,23 @@
   <!-- SOLUÇÃO -->
   <section>
     <div class="slide-head">
-      <div class="brand-mark"><svg class="ic"><use href="#i-leaf"/></svg>EcoWatt</div>
       <span class="eyebrow">Solução</span>
       <h2 class="titulo-secao">O que o EcoWatt entrega</h2>
     </div>
-    <div class="grid cols-3">
-      <div class="card"><h3>Consumo</h3><p>Registro mensal em kWh e histórico por período.</p></div>
-      <div class="card"><h3>Equipamentos</h3><p>Cadastro, classificação e cálculo estimado automático.</p></div>
-      <div class="card"><h3>Simulação</h3><p>Impacto energético e financeiro de um novo aparelho.</p></div>
-      <div class="card lime"><h3>Dashboard</h3><p>Indicadores, comparativos e custo estimado (Chart.js).</p></div>
-      <div class="card lime"><h3>Metas &amp; relatórios</h3><p>Alertas e exportação em PDF.</p></div>
-      <div class="card blue"><h3>Previsão com IA</h3><p>Estima o consumo dos próximos meses.</p></div>
+    <div class="two-col visual" style="align-items:center;">
+      <div class="logo-hero">
+        <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-leaf"/></svg>
+        <div class="word">EcoWatt</div>
+        <div class="tag-sol">A solução entra em cena</div>
+        <p>Uma plataforma única para monitorar, entender, simular e prever o consumo de energia.</p>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr; gap:0.6em; margin:0; align-content:center;">
+        <div class="card"><h3>Consumo &amp; equipamentos</h3><p>Registro mensal em kWh, histórico por período e consumo estimado por aparelho (horas de uso × potência).</p></div>
+        <div class="card lime"><h3>Dashboard &amp; metas</h3><p>Indicadores, comparativos e custo estimado (Chart.js), com metas, alertas e relatório em PDF.</p></div>
+        <div class="card blue"><h3>Simulação &amp; previsão com IA</h3><p>Projeta o consumo dos próximos meses a partir do histórico de cada usuário.</p></div>
+      </div>
     </div>
-    <div class="highlight-box" style="margin-top:0.55em;">
-      <strong>Por que o EcoWatt (e não uma planilha):</strong> previsão com IA que <strong>antecipa</strong> o gasto · simulação de compra <strong>antes</strong> do aparelho chegar · relatório PDF pronto para a família ou o contador ,  tudo num fluxo único, com histórico por usuário.
-    </div>
-    <p class="nota">Foco em residências e pequenas empresas. Os valores são <strong>estimativas de apoio à decisão</strong>, não medições certificadas.</p>
-  </section>
-
-  <!-- DEMO AO VIVO -->
-  <section>
-    <div class="slide-head">
-      <span class="eyebrow">Demonstração</span>
-      <h2 class="titulo-secao">Solução em funcionamento</h2>
-    </div>
-    <p class="lead">Produto completo e integrado: React · Spring Boot · PostgreSQL · analytics · IA.</p>
-    <div class="flow">
-      <div class="step"><span class="n">01</span><span class="t">Login</span></div>
-      <div class="arr">→</div>
-      <div class="step"><span class="n">02</span><span class="t">Registrar consumo</span></div>
-      <div class="arr">→</div>
-      <div class="step"><span class="n">03</span><span class="t">Cadastrar equipamento</span></div>
-      <div class="arr">→</div>
-      <div class="step"><span class="n">04</span><span class="t">Dashboard</span></div>
-      <div class="arr">→</div>
-      <div class="step"><span class="n">05</span><span class="t">Previsão de IA</span></div>
-      <div class="arr">→</div>
-      <div class="step"><span class="n">06</span><span class="t">Relatório PDF</span></div>
-    </div>
-    <div class="demo-box">
-      <svg class="ic ic-fill" style="color:var(--eco-green);"><use href="#i-play"/></svg> <strong>Demonstração ao vivo logo após os slides:</strong> abrimos o sistema e percorremos o fluxo real ,  login → consumo → equipamentos → dashboard → previsão → relatório.<br>
-      <svg class="ic" style="color:var(--eco-green);"><use href="#i-video"/></svg> <strong>Vídeo de demonstração (PIT):</strong> <a href="https://drive.google.com/drive/u/0/folders/16By4TAWbmtgTBRUCL9-q-wNoySFs7X0F" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">drive.google.com/drive/folders/16By4TAWbmtgTBRUCL9-q-wNoySFs7X0F</a>
-    </div>
+    <p class="nota" style="margin-top:0.7em;">Foco em residências e pequenas empresas. Os valores são <strong>estimativas de apoio à decisão</strong>, não medições certificadas.</p>
   </section>
 
   <!-- ============ BLOCO 2 ,  ARQUITETURA ============ -->
@@ -512,6 +499,7 @@
         <h3>Organização</h3>
         <div class="panel-big">Monorepo em camadas, orquestrado por Docker Compose.</div>
         <p>Backend <strong style="color:#fff;">controller → service → repository → model</strong>, com DTOs, RBAC (USER/ADMIN) e schema versionado por Flyway (V1 a V7).</p>
+        <p><strong style="color:#fff;">Modelo de dados:</strong> 7 entidades JPA em torno de <code style="background:rgba(255,255,255,0.18);padding:0.1em 0.35em;border-radius:5px;">Usuario</code> ,  consumo, equipamentos, configuração, eventos de uso e a previsão de IA (<code style="background:rgba(255,255,255,0.18);padding:0.1em 0.35em;border-radius:5px;">previsao_consumo</code>, saída do modelo).</p>
       </div>
     </div>
   </section>
@@ -572,90 +560,6 @@
     <p class="nota">O Spark lê os dados do banco, treina a IA e grava a previsão de volta ,  tudo orquestrado por Docker Compose.</p>
   </section>
 
-  <!-- DER / MODELO DE DADOS (Mermaid) -->
-  <section>
-    <div class="slide-head">
-      <span class="eyebrow">Arquitetura</span>
-      <h2 class="titulo-secao">Modelo de dados</h2>
-    </div>
-    <div class="diagrama-wrap">
-      <pre class="mermaid">
-erDiagram
-    USUARIO ||--o{ CONSUMO : registra
-    USUARIO ||--o{ EQUIPAMENTO_USUARIO : possui
-    USUARIO ||--|| CONFIGURACAO : tem
-    USUARIO ||--o{ EVENTO_USO : gera
-    USUARIO ||--o{ PREVISAO_CONSUMO : recebe
-    EQUIPAMENTO ||--o{ EQUIPAMENTO_USUARIO : referencia
-    USUARIO {
-      Long id
-      String nome
-      String email
-      String role
-    }
-    EQUIPAMENTO {
-      Long id
-      String nome
-      Double potencia
-    }
-    EQUIPAMENTO_USUARIO {
-      Long id
-      Double horasUso
-      Double consumoEstimado
-    }
-    CONSUMO {
-      Long id
-      Integer mes
-      Double kwh
-    }
-    CONFIGURACAO {
-      Long id
-      Double tarifa
-      Double metaMensal
-    }
-    EVENTO_USO {
-      Long id
-      String endpoint
-      String pagina
-    }
-    PREVISAO_CONSUMO {
-      Long id
-      Integer mes
-      Double kwhPrevisto
-    }
-      </pre>
-    </div>
-    <p class="nota">7 entidades JPA, schema versionado por Flyway (V1 a V7). <code>PrevisaoConsumo</code> é a saída do modelo de IA.</p>
-  </section>
-
-  <!-- CASOS DE USO -->
-  <section>
-    <div class="slide-head">
-      <span class="eyebrow">Arquitetura</span>
-      <h2 class="titulo-secao">Casos de uso</h2>
-    </div>
-    <div class="diagrama-wrap">
-      <pre class="mermaid">
-flowchart LR
-    U(("Usuário"))
-    A(("Admin"))
-    U --- UC01["Cadastrar e login"]
-    U --- UC02["Registrar consumo"]
-    U --- UC03["Consultar histórico"]
-    U --- UC04["Cadastrar equipamento"]
-    U --- UC05["Simular equipamento"]
-    U --- UC06["Ver dashboard"]
-    U --- UC07["Definir meta e alerta"]
-    U --- UC08["Gerar e exportar PDF"]
-    U --- UC09["Ver previsão de IA"]
-    A --- UC10["Painel de analytics"]
-    classDef uc fill:#1a2e20,stroke:#4ade80,color:#e2e8f0,stroke-width:2px;
-    class UC01,UC02,UC03,UC04,UC05,UC06,UC07,UC08,UC09,UC10 uc;
-      </pre>
-    </div>
-    <p class="nota">O painel de analytics (mapa de calor, ranking de uso) é restrito ao perfil ADMIN.</p>
-  </section>
-
   <!-- ============ BLOCO 3 ,  DADOS E IA ============ -->
   <section class="divisor" data-background-color="#16261f">
     <div class="num-parte">BLOCO 3</div>
@@ -670,7 +574,7 @@ flowchart LR
       <span class="eyebrow blue">Analytics</span>
       <h2 class="titulo-secao">Pipeline de dados · arquitetura medalhão</h2>
     </div>
-    <p class="lead">Processamento em PySpark que transforma eventos de uso em indicadores para decisão.</p>
+    <p class="lead">Pipeline PySpark que transforma cada clique e requisição em um <strong>mapa de calor dia&nbsp;×&nbsp;hora</strong>: ele mostra <strong>quando</strong> os usuários mais usam o sistema e <strong>quais telas</strong> concentram o acesso ,  base para o ADMIN priorizar melhorias, dimensionar o servidor nos horários de pico e ver o que engaja.</p>
     <div class="pipeline">
       <div class="etapa">
         <div class="ico"><svg class="ic" style="color:var(--eco-ink);"><use href="#i-db"/></svg></div>
@@ -723,13 +627,8 @@ flowchart LR
       </div>
       <div class="panel" style="background:linear-gradient(150deg,#1d4f6f,var(--eco-blue));">
         <h3>Integração ponta a ponta</h3>
-        <div style="font-size:0.74em; line-height:1.7; margin-top:0.2em;">
-          <code style="background:rgba(255,255,255,0.18); padding:0.1em 0.4em; border-radius:5px;">previsao.py</code> →
-          tabela <code style="background:rgba(255,255,255,0.18); padding:0.1em 0.4em; border-radius:5px;">previsao_consumo</code> (Flyway V5) →
-          <code style="background:rgba(255,255,255,0.18); padding:0.1em 0.4em; border-radius:5px;">GET /previsao/usuario/{id}</code> →
-          consumido no frontend
-        </div>
-        <p>Recalculada automaticamente a cada 30s no Docker Compose. Apresentada como <strong style="color:#fff;">estimativa de apoio</strong>, não medição certificada.</p>
+        <div class="panel-big" style="font-size:1.2em;">Spark treina e grava a previsão; o frontend só a consome.</div>
+        <p>Recalculada automaticamente pelo Spark no Docker Compose e exposta por uma rota REST para o dashboard.</p>
       </div>
     </div>
   </section>
@@ -750,7 +649,7 @@ flowchart LR
     </div>
     <div class="two-col visual" style="align-items:center;">
       <div class="bignum">
-        <div class="valor">80</div>
+        <div class="valor">84</div>
         <div class="rotulo">testes automatizados</div>
         <div class="sub"><strong style="color:var(--eco-green);">0 falhas</strong> · <strong style="color:var(--eco-green);">0 erros</strong> · JUnit 5 + Mockito · cobertura JaCoCo · + 11 testes do modelo de previsão</div>
       </div>
@@ -771,7 +670,7 @@ flowchart LR
     <div class="flow" style="gap:0.45em;">
       <div class="step"><span class="n">01</span><span class="t">Push / PR</span></div>
       <div class="arr">→</div>
-      <div class="step"><span class="n">02</span><span class="t">CI: 80 testes</span></div>
+      <div class="step"><span class="n">02</span><span class="t">CI: 84 testes</span></div>
       <div class="arr">→</div>
       <div class="step"><span class="n">03</span><span class="t">Build Docker</span></div>
       <div class="arr">→</div>
@@ -781,13 +680,11 @@ flowchart LR
     </div>
     <div class="grid" style="margin-top:0.7em;">
       <div class="card"><h3>Controle de versão</h3><p>Git + GitHub, branches por feature; schema do banco versionado pelo Flyway (V1 a V7).</p></div>
-      <div class="card lime"><h3>Integração contínua</h3><p>GitHub Actions roda os <strong>80 testes</strong> e só então constrói a imagem Docker ,  erro não passa do gate.</p></div>
+      <div class="card lime"><h3>Integração contínua</h3><p>GitHub Actions roda os <strong>84 testes</strong> e só então constrói a imagem Docker ,  erro não passa do gate.</p></div>
       <div class="card blue"><h3>Empacotamento</h3><p>Dockerfile por serviço; frontend servido por Nginx; <code>docker compose up</code> sobe postgres + backend + frontend + Spark.</p></div>
       <div class="card amber"><h3>Config por ambiente</h3><p>Banco, JWT e CORS configuráveis por variável de ambiente, sem recompilar.</p></div>
     </div>
-    <div class="highlight-box">
-      <strong>Próximo passo (CD):</strong> deploy automático em nuvem a cada merge aprovado ,  a imagem já sai pronta do pipeline, falta apenas o gatilho de publicação.
-    </div>
+    <p class="nota"><strong>Próximo passo (CD):</strong> deploy automático em nuvem a cada merge aprovado ,  a imagem já sai pronta do pipeline, falta apenas o gatilho de publicação.</p>
   </section>
 
   <!-- ============ BLOCO 5 ,  IMPACTO ============ -->
@@ -852,7 +749,7 @@ flowchart LR
     <table>
       <thead><tr><th>Competência da fase</th><th>Evidência</th><th>Status</th></tr></thead>
       <tbody>
-        <tr><td>Qualidade e testes</td><td>80 testes JUnit + JaCoCo</td><td><span class="tag ok">✓ Feito</span></td></tr>
+        <tr><td>Qualidade e testes</td><td>84 testes JUnit + JaCoCo</td><td><span class="tag ok">✓ Feito</span></td></tr>
         <tr><td>Versionamento e CI/CD</td><td>Git/GitHub + GitHub Actions</td><td><span class="tag ok">✓ Feito</span></td></tr>
         <tr><td>Inteligência de dados</td><td>Pipeline PySpark + dashboard analytics</td><td><span class="tag ok">✓ Feito</span></td></tr>
         <tr><td>Inteligência artificial</td><td>Previsão de consumo (MLlib) integrada</td><td><span class="tag ok">✓ Feito</span></td></tr>
@@ -871,6 +768,7 @@ flowchart LR
     <div class="rule" style="margin:0.5em auto 0.6em;"></div>
     <h1 style="font-size:1.7em; text-align:center;">Da fatura opaca à<br>decisão consciente.</h1>
     <p class="sub" style="margin-top:0.5em;">github.com/arthurcampana/Ecowatt_API</p>
+    <p class="sub"><svg class="ic" style="color:#fff;"><use href="#i-video"/></svg> Vídeo de demonstração (PIT): <a href="https://drive.google.com/drive/u/0/folders/16By4TAWbmtgTBRUCL9-q-wNoySFs7X0F" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">drive.google.com/drive/folders/16By4TAWbmtgTBRUCL9-q-wNoySFs7X0F</a></p>
     <p class="sub">Alessandro Bento  •  Arthur Campana</p>
     <p class="sub">Projeto Aplicado IV · UniSENAI Santa Catarina · Florianópolis · 2026</p>
     <p class="sub" style="margin-top:0.7em; font-weight:700; font-size:0.95em;">Obrigado! Perguntas?</p>
