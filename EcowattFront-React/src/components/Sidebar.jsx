@@ -111,6 +111,7 @@ export default function Sidebar() {
           className="sidebar-tema"
           onClick={alternarTema}
           title="Alternar tema claro/escuro"
+          aria-label={tema === "dark" ? "Mudar para tema claro" : "Mudar para tema escuro"}
         >
           <span className="sidebar-tema-ico">
             <Icon name={tema === "dark" ? "sun" : "moon"} size={18} />
@@ -131,6 +132,7 @@ export default function Sidebar() {
           data-evento="logout"
           onClick={handleLogout}
           title={colapsada ? "Sair" : undefined}
+          aria-label="Sair da conta"
         >
           <span className="sidebar-sair-ico">
             <Icon name="logout" size={18} />

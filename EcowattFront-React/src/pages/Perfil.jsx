@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useUI } from "../context/UIContext.jsx";
 import { usuarioService } from "../api/usuarioService.js";
+import { useFocusTrap } from "../hooks/useFocusTrap.js";
 import Icon from "../components/Icon.jsx";
 import "../styles/perfil.css"; // estilos da pagina de perfil
 
@@ -47,6 +48,8 @@ export default function Perfil() {
   const [modalExcluirAberto, setModalExcluirAberto] = useState(false);
   const [confirmacaoExclusao, setConfirmacaoExclusao] = useState("");
   const [excluindoConta, setExcluindoConta] = useState(false);
+  const modalExcluirRef = useRef(null);
+  useFocusTrap(modalExcluirRef, modalExcluirAberto);
   const podeExcluir =
     confirmacaoExclusao.trim().toUpperCase() === PALAVRA_CONFIRMACAO;
 
@@ -355,6 +358,7 @@ export default function Perfil() {
           aria-labelledby="modal-excluir-titulo"
         >
           <div
+            ref={modalExcluirRef}
             className="perfil-modal-caixa"
             onClick={(e) => e.stopPropagation()}
           >
