@@ -167,10 +167,14 @@
       background:linear-gradient(150deg,#0f2518,#166534);
       color:#fff; border-radius:18px; padding:1.1em 1.2em; height:100%;
       display:flex; flex-direction:column; justify-content:center; box-shadow:0 8px 24px rgba(0,0,0,0.5);
+      overflow:hidden; word-wrap:break-word;
     }
-    .panel h3 { color:#fff; font-size:0.9em; opacity:0.9; margin:0 0 0.2em; }
-    .panel .panel-big { font-size:1.55em; font-weight:800; line-height:1.12; }
-    .panel p { font-size:0.7em; opacity:0.92; margin-top:0.5em; }
+    .panel h3 { color:#fff; font-size:0.88em; opacity:0.9; margin:0 0 0.3em; }
+    .panel .panel-big { font-size:1.35em; font-weight:800; line-height:1.15; }
+    .panel p { font-size:0.68em; opacity:0.92; margin-top:0.55em; line-height:1.4; }
+    /* alinha o grid de cards na mesma altura do panel ao lado */
+    .two-col.visual { align-items:stretch; }
+    .two-col.visual > .grid { align-content:center; }
 
     /* Fluxo de etapas (demo) */
     .flow { display:flex; flex-wrap:wrap; gap:0.5em; align-items:stretch; margin-top:0.3em; }
@@ -181,6 +185,24 @@
     .flow .step .n { display:block; font-size:0.55em; font-weight:800; color:var(--eco-lime); letter-spacing:0.1em; }
     .flow .step .t { display:block; font-size:0.66em; font-weight:700; color:var(--eco-ink); margin-top:0.2em; }
     .flow .arr { align-self:center; color:var(--eco-lime); font-weight:800; font-size:1.3em; }
+
+    /* --- CI/CD: trilha automatica vs manual --- */
+    .cicd-trilhas { display:flex; flex-direction:column; gap:0.35em; margin-top:0.2em; }
+    .trilha {
+      border:1px solid rgba(74,222,128,0.2); border-radius:12px;
+      padding:0.55em 0.75em 0.7em; background:rgba(26,46,32,0.22);
+    }
+    .trilha-rot {
+      display:inline-block; font-size:0.5em; font-weight:800; letter-spacing:0.08em;
+      text-transform:uppercase; padding:0.25em 0.8em; border-radius:999px;
+    }
+    .trilha-rot.auto { color:#0d1117; background:var(--eco-green); }
+    .trilha-rot.manual { color:#0d1117; background:var(--eco-blue); }
+    .trilha-seta { text-align:center; color:var(--eco-mute); font-size:0.62em; font-weight:700; }
+    .trilha-seta small { font-style:italic; opacity:0.8; }
+    .flow .step.azul { border-color:rgba(96,165,250,0.4); }
+    .flow .step.azul .n { color:var(--eco-blue); }
+    .flow .step code { font-size:0.95em; color:var(--eco-green); background:rgba(74,222,128,0.1); padding:0 0.2em; border-radius:4px; }
 
     /* --- Timeline (roadmap / competências visuais) --- */
     .timeline { position:relative; margin:0.4em 0 0 0; padding-left:1.4em; }
@@ -257,6 +279,27 @@
     }
     .arq .conector .arrow { font-size:0.9em; line-height:0.8; color:var(--eco-green); }
     .arq .conector small { font-size:0.5em; font-style:italic; }
+
+    /* --- Fluxo vertical compacto (dentro do slide de Stack) --- */
+    .arq-mini {
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      gap:0.1em; height:100%;
+    }
+    .arq-mini .am-no {
+      width:100%; text-align:center; border-radius:10px; padding:0.5em 0.7em;
+      font-size:0.7em; font-weight:700; border:1px solid rgba(74,222,128,0.25);
+      background:rgba(26,46,32,0.4); color:var(--eco-ink);
+    }
+    .arq-mini .am-user { background:var(--eco-green); color:#0d1117; border:none; display:flex; align-items:center; justify-content:center; gap:0.4em; }
+    .arq-mini .am-fe   { border-left:4px solid var(--eco-green); }
+    .arq-mini .am-api  { border-left:4px solid var(--eco-amber); }
+    .arq-mini .am-data { border-left:4px solid var(--eco-blue); }
+    .arq-mini .am-ia   { border-left:4px solid #a78bfa; }
+    .arq-mini .am-seta {
+      color:var(--eco-green); font-size:0.8em; font-weight:800; line-height:1.1;
+      display:flex; align-items:center; gap:0.5em;
+    }
+    .arq-mini .am-seta span { font-size:0.6em; font-weight:600; font-style:italic; color:var(--eco-mute); }
 
     /* --- Ícones monocromáticos (SVG, herdam a cor do texto) --- */
     .ic { width:1.05em; height:1.05em; vertical-align:-0.15em; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
@@ -495,69 +538,19 @@
           </p>
         </div>
       </div>
-      <div class="panel">
-        <h3>Organização</h3>
-        <div class="panel-big">Monorepo em camadas, orquestrado por Docker Compose.</div>
-        <p>Backend <strong style="color:#fff;">controller → service → repository → model</strong>, com DTOs, RBAC (USER/ADMIN) e schema versionado por Flyway (V1 a V7).</p>
-        <p><strong style="color:#fff;">Modelo de dados:</strong> 7 entidades JPA em torno de <code style="background:rgba(255,255,255,0.18);padding:0.1em 0.35em;border-radius:5px;">Usuario</code> ,  consumo, equipamentos, configuração, eventos de uso e a previsão de IA (<code style="background:rgba(255,255,255,0.18);padding:0.1em 0.35em;border-radius:5px;">previsao_consumo</code>, saída do modelo).</p>
+      <div class="arq-mini">
+        <div class="am-no am-user"><svg class="ic"><use href="#i-user"/></svg> Usuário</div>
+        <div class="am-seta">▼</div>
+        <div class="am-no am-fe">Frontend · React</div>
+        <div class="am-seta">▼ <span>REST / JWT</span></div>
+        <div class="am-no am-api">Backend · Spring Boot</div>
+        <div class="am-seta">▼ <span>JPA</span></div>
+        <div class="am-no am-data">PostgreSQL</div>
+        <div class="am-seta">▼▲ <span>JDBC</span></div>
+        <div class="am-no am-ia">Analytics &amp; IA · Spark</div>
       </div>
     </div>
-  </section>
-
-  <!-- CAMADAS / DIAGRAMA DE ARQUITETURA (HTML em camadas) -->
-  <section>
-    <div class="slide-head">
-      <span class="eyebrow">Arquitetura</span>
-      <h2 class="titulo-secao">Arquitetura da solução</h2>
-    </div>
-    <div class="arq">
-      <div class="bloco topo-u"><svg class="ic"><use href="#i-user"/></svg> Usuário</div><!-- schema Flyway V1 a V7 -->
-      <div class="conector"><span class="arrow">▼</span><small>REST / JWT</small></div>
-
-      <div class="camada c-fe">
-        <span class="rotulo">Frontend</span>
-        <div class="itens">
-          <span class="bloco">Dashboard</span>
-          <span class="bloco">Relatórios</span>
-          <span class="bloco">Analytics</span>
-          <span class="bloco">Previsão</span>
-          <span class="stk">React 18 + Vite</span>
-        </div>
-      </div>
-      <div class="conector"><span class="arrow">▼</span><small>chamadas REST</small></div>
-
-      <div class="camada c-api">
-        <span class="rotulo">Backend</span>
-        <div class="itens seq">
-          <span class="bloco">Controllers</span><span class="mini-seta">→</span>
-          <span class="bloco">Services</span><span class="mini-seta">→</span>
-          <span class="bloco">Repositories</span>
-          <span class="stk">Spring Boot 3.5 / Java 21</span>
-        </div>
-      </div>
-      <div class="conector"><span class="arrow">▼</span><small>JPA / Hibernate</small></div>
-
-      <div class="camada c-data">
-        <span class="rotulo">Dados</span>
-        <div class="itens">
-          <span class="bloco">PostgreSQL 16</span>
-          <span class="bloco">Flyway V1 a V7</span>
-          <span class="stk">schema versionado</span>
-        </div>
-      </div>
-      <div class="conector"><span class="arrow">▼ ▲</span><small>JDBC ,  lê dados e grava previsão</small></div>
-
-      <div class="camada c-ia">
-        <span class="rotulo">Analytics &amp; IA</span>
-        <div class="itens seq">
-          <span class="bloco">Pipeline medalhão</span><span class="mini-seta">→</span>
-          <span class="bloco">Modelo MLlib</span><span class="mini-seta">→</span>
-          <span class="bloco">grava <code>previsao_consumo</code></span>
-          <span class="stk">PySpark</span>
-        </div>
-      </div>
-    </div>
-    <p class="nota">O Spark lê os dados do banco, treina a IA e grava a previsão de volta ,  tudo orquestrado por Docker Compose.</p>
+    <p class="nota">Arquitetura em camadas, orquestrada por Docker Compose: o usuário fala com o frontend, que chama a API; o Spark lê o banco, treina a IA e grava a previsão de volta.</p>
   </section>
 
   <!-- ============ BLOCO 3 ,  DADOS E IA ============ -->
@@ -619,7 +612,7 @@
       <div>
         <h3>O modelo</h3>
         <ul style="font-size:0.72em;">
-          <li>Regressão linear com <strong>Spark MLlib</strong>, treinada <strong>por usuário</strong></li>
+          <li>Regressão linear com <strong>Spark MLlib</strong>, com um modelo <strong>para cada usuário</strong> — a previsão usa o histórico da própria casa</li>
           <li>Método conforme o histórico: <strong>média</strong> (até 5 meses), <strong>regressão com tendência</strong> (6+) e <strong>com sazonalidade</strong> seno/cosseno (12+)</li>
           <li>Prevê os <strong>próximos 3 meses</strong>; o mês atual (incompleto) fica fora do treino</li>
           <li>Validação por <em>backtest</em>: erro médio de <strong>~2,3%</strong> do consumo, contra ~10% da média simples</li>
@@ -667,24 +660,38 @@
       <span class="eyebrow amber">Entrega</span>
       <h2 class="titulo-secao">Do commit à produção</h2>
     </div>
-    <div class="flow" style="gap:0.45em;">
-      <div class="step"><span class="n">01</span><span class="t">Push / PR</span></div>
-      <div class="arr">→</div>
-      <div class="step"><span class="n">02</span><span class="t">CI: 84 testes</span></div>
-      <div class="arr">→</div>
-      <div class="step"><span class="n">03</span><span class="t">Build Docker</span></div>
-      <div class="arr">→</div>
-      <div class="step"><span class="n">04</span><span class="t">Compose sobe a stack</span></div>
-      <div class="arr">→</div>
-      <div class="step"><span class="n">05</span><span class="t">Teste de fumaça</span></div>
+    <div class="cicd-trilhas">
+      <div class="trilha">
+        <span class="trilha-rot manual">Desenvolvedor</span>
+        <div class="flow" style="gap:0.4em; margin-top:0.35em;">
+          <div class="step azul"><span class="n">01</span><span class="t">Escreve código e testa local</span></div>
+          <div class="arr">→</div>
+          <div class="step azul"><span class="n">02</span><span class="t">Push / Pull Request</span></div>
+        </div>
+      </div>
+      <div class="trilha-seta">↓ <small>o push dispara o pipeline</small></div>
+      <div class="trilha">
+        <span class="trilha-rot auto">Automático · GitHub Actions</span>
+        <div class="flow" style="gap:0.4em; margin-top:0.35em;">
+          <div class="step"><span class="n">03</span><span class="t">Roda os 84 testes</span></div>
+          <div class="arr">→</div>
+          <div class="step"><span class="n">04</span><span class="t">Valida build da imagem Docker</span></div>
+        </div>
+      </div>
+      <div class="trilha-seta">↓ <small>gate verde · merge aprovado</small></div>
+      <div class="trilha">
+        <span class="trilha-rot manual">Manual · implantação</span>
+        <div class="flow" style="gap:0.4em; margin-top:0.35em;">
+          <div class="step azul"><span class="n">05</span><span class="t">Sobe a stack containerizada</span></div>
+          <div class="arr">→</div>
+          <div class="step azul"><span class="n">06</span><span class="t">Teste de fumaça no ar</span></div>
+        </div>
+      </div>
     </div>
-    <div class="grid" style="margin-top:0.7em;">
-      <div class="card"><h3>Controle de versão</h3><p>Git + GitHub, branches por feature; schema do banco versionado pelo Flyway (V1 a V7).</p></div>
-      <div class="card lime"><h3>Integração contínua</h3><p>GitHub Actions roda os <strong>84 testes</strong> e só então constrói a imagem Docker ,  erro não passa do gate.</p></div>
-      <div class="card blue"><h3>Empacotamento</h3><p>Dockerfile por serviço; frontend servido por Nginx; <code>docker compose up</code> sobe postgres + backend + frontend + Spark.</p></div>
-      <div class="card amber"><h3>Config por ambiente</h3><p>Banco, JWT e CORS configuráveis por variável de ambiente, sem recompilar.</p></div>
+    <div class="highlight-box green" style="margin-top:0.7em;">
+      <strong>Hoje:</strong> integração contínua automatizada — testes e build validados a cada push, com a aplicação totalmente containerizada (banco, backend, frontend e IA).
+      <strong>Próximo passo (CD):</strong> publicação automática em nuvem a cada merge aprovado — a arquitetura já suporta, falta provisionar o ambiente.
     </div>
-    <p class="nota"><strong>Próximo passo (CD):</strong> deploy automático em nuvem a cada merge aprovado ,  a imagem já sai pronta do pipeline, falta apenas o gatilho de publicação.</p>
   </section>
 
   <!-- ============ BLOCO 5 ,  IMPACTO ============ -->
@@ -710,8 +717,8 @@
       </div>
       <div class="panel" style="background:linear-gradient(150deg,var(--eco-green-dark),var(--eco-lime));">
         <h3>Validação &amp; extensão</h3>
-        <div class="panel-big">Roteiro de aceite com usuários-piloto.</div>
-        <p>Plano de validação com <strong style="color:#fff;">3 a 5 usuários</strong>, dados fictícios e tarefas guiadas para coletar achados de uso.</p>
+        <div class="panel-big">Validação com usuários-piloto.</div>
+        <p>Plano de teste com <strong style="color:#fff;">3 a 5 usuários</strong>, dados fictícios e tarefas guiadas para coletar achados de uso real.</p>
       </div>
     </div>
   </section>
@@ -728,16 +735,12 @@
         <div class="card"><h3><svg class="ic"><use href="#i-bolt"/></svg> Premium ,  plano único pago</h3><p>R$ 9,90/mês: previsão de consumo com IA, simulação de equipamentos e exportação de relatórios em PDF. Tudo que já existe no produto hoje.</p></div>
       </div>
       <div class="panel" style="background:linear-gradient(150deg,#1d4f6f,var(--eco-blue));">
-        <h3>A conta fecha?</h3>
-        <div style="font-size:0.64em; line-height:1.7; margin-top:0.2em;">
-          <p style="margin:0;"><strong style="color:#fff;">Florianópolis (~350 kWh · ~R$ 0,76/kWh):</strong></p>
-          <p style="margin:0;">conta ≈ <strong>R$ 265/mês</strong> · 10% de economia = <strong>R$ 26</strong></p>
-          <p style="margin:0;">→ premium de R$ 9,90 <strong style="color:#fff;">se paga sozinho em 2 semanas</strong></p>
-        </div>
-        <p>Por que assinatura: a IA recalcula a previsão todo mês e os relatórios mudam com cada novo registro ,  o valor é contínuo, não é venda única.</p>
+        <h3>O premium se paga</h3>
+        <div class="panel-big" style="font-size:1.25em;">Economizar 10% já cobre a assinatura.</div>
+        <p>Numa conta residencial média, 10% de economia supera o valor do plano — e o valor é contínuo: a IA recalcula a previsão a cada mês.</p>
+        <p style="margin-top:0.6em; font-size:0.62em; opacity:0.8;">Freemium: o gratuito atrai (conversão de 2 a 5%). Canais: site e parcerias com cooperativas e lojas de eletro.</p>
       </div>
     </div>
-    <p class="nota">Freemium: gratuito como aquisição, conversão esperada de 2 a 5%. Canais: self-service no site, parceria com cooperativas e lojas de eletro.</p>
   </section>
 
   <!-- CHECKLIST DAS UCs (timeline/tabela destacada) -->
@@ -755,11 +758,10 @@
         <tr><td>Inteligência artificial</td><td>Previsão de consumo (MLlib) integrada</td><td><span class="tag ok">✓ Feito</span></td></tr>
         <tr><td>Segurança e controle de acesso</td><td>Cada usuário só acessa os próprios dados; ADMIN acessa todos</td><td><span class="tag ok">✓ Feito</span></td></tr>
         <tr><td>Implantação</td><td>Docker Compose + CI</td><td><span class="tag ok">✓ Feito</span></td></tr>
-        <tr><td>Modelo de negócio</td><td>Gratuito + Premium (features existentes) · freemium com IA</td><td><span class="tag ok">✓ Proposto</span></td></tr>
+        <tr><td>Modelo de negócio</td><td>Gratuito + Premium · freemium com IA</td><td><span class="tag ok">✓ Proposto</span></td></tr>
         <tr><td>Produto acessível ao usuário</td><td>Deploy em nuvem público</td><td><span class="tag plan">Em andamento</span></td></tr>
       </tbody>
     </table>
-    <p class="nota">Tudo isso sustenta a demonstração ao vivo: solução em funcionamento, código, testes, analytics, IA e implantação.</p>
   </section>
 
   <!-- FINAL -->
