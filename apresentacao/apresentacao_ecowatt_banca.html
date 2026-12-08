@@ -307,6 +307,25 @@
     .brand-mark { position:absolute; right:0; top:0.1em; display:flex; align-items:center; gap:0.35em; font-weight:800; color:var(--eco-green); font-size:0.58em; letter-spacing:0.03em; }
     .brand-mark .ic { width:1.25em; height:1.25em; }
     .shot figcaption .ic { color:var(--eco-green); }
+    /* --- Cards de valor (slide Impacto): ícone grande + texto, formato robusto --- */
+    .valor-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.8em; margin-top:0.2em; }
+    .valor-card {
+      display:flex; align-items:center; gap:0.9em;
+      background:rgba(26,46,32,0.3); border:1px solid rgba(74,222,128,0.28);
+      border-radius:14px; padding:1.1em 1.1em; min-height:4.8em;
+    }
+    .valor-card .valor-ico {
+      flex-shrink:0; width:2.6em; height:2.6em; border-radius:12px;
+      display:flex; align-items:center; justify-content:center;
+      background:rgba(74,222,128,0.14); color:var(--eco-green);
+    }
+    .valor-card .valor-ico .ic { width:1.5em; height:1.5em; stroke-width:1.9; }
+    .valor-card h3 { font-size:0.92em; margin:0 0 0.15em; color:var(--eco-ink); }
+    .valor-card p { font-size:0.66em; margin:0; color:var(--eco-mute); line-height:1.35; }
+    .valor-card.lime .valor-ico { background:rgba(74,222,128,0.14); color:var(--eco-green); }
+    .valor-card.blue .valor-ico { background:rgba(96,165,250,0.16); color:var(--eco-blue); }
+    .valor-card.amber .valor-ico { background:rgba(251,191,36,0.16); color:var(--eco-amber); }
+
     .medal { display:inline-flex; width:2em; height:2em; border-radius:50%; align-items:center; justify-content:center; font-weight:800; font-size:0.62em; color:#fff; }
     .m-bronze { background:#a97e56; }
     .m-prata { background:#8b949c; }
@@ -582,7 +601,7 @@
       </div>
       <div class="seta">→</div>
       <div class="etapa">
-        <div class="ico"><span class="medal m-prata">S</span></div>
+        <div class="ico"><span class="medal m-prata">P</span></div>
         <h3 style="color:#8b949c;">Prata</h3>
         <p>limpa, deduplica e padroniza</p>
       </div>
@@ -708,17 +727,23 @@
       <span class="eyebrow amber">Impacto</span>
       <h2 class="titulo-secao">Valor ao usuário e à comunidade</h2>
     </div>
-    <div class="two-col visual">
-      <div class="grid" style="grid-template-columns:1fr 1fr; gap:0.6em; margin:0;">
-        <div class="card"><h3><svg class="ic"><use href="#i-trending"/></svg> Economia</h3><p>Identificar desperdícios e reduzir a conta.</p></div>
-        <div class="card lime"><h3><svg class="ic"><use href="#i-chart"/></svg> Previsibilidade</h3><p>Simular antes de comprar e prever meses futuros.</p></div>
-        <div class="card blue"><h3><svg class="ic"><use href="#i-info"/></svg> Consciência</h3><p>Metas, alertas e comparativos de consumo.</p></div>
-        <div class="card amber"><h3><svg class="ic"><use href="#i-leaf"/></svg> Sustentabilidade</h3><p>Uso responsável de energia (Agenda 2030).</p></div>
+    <p class="lead" style="margin-bottom:0.5em;">O EcoWatt entrega valor em quatro frentes que se reforçam — do bolso do usuário ao uso responsável da energia.</p>
+    <div class="valor-grid">
+      <div class="valor-card">
+        <div class="valor-ico"><svg class="ic"><use href="#i-trending"/></svg></div>
+        <div><h3>Economia</h3><p>Identificar desperdícios e reduzir a conta de luz.</p></div>
       </div>
-      <div class="panel" style="background:linear-gradient(150deg,var(--eco-green-dark),var(--eco-lime));">
-        <h3>Validação &amp; extensão</h3>
-        <div class="panel-big">Validação com usuários-piloto.</div>
-        <p>Plano de teste com <strong style="color:#fff;">3 a 5 usuários</strong>, dados fictícios e tarefas guiadas para coletar achados de uso real.</p>
+      <div class="valor-card lime">
+        <div class="valor-ico"><svg class="ic"><use href="#i-chart"/></svg></div>
+        <div><h3>Previsibilidade</h3><p>Simular antes de comprar e prever os meses futuros.</p></div>
+      </div>
+      <div class="valor-card blue">
+        <div class="valor-ico"><svg class="ic"><use href="#i-info"/></svg></div>
+        <div><h3>Consciência</h3><p>Metas, alertas e comparativos de consumo.</p></div>
+      </div>
+      <div class="valor-card amber">
+        <div class="valor-ico"><svg class="ic"><use href="#i-leaf"/></svg></div>
+        <div><h3>Sustentabilidade</h3><p>Uso responsável de energia, alinhado à Agenda 2030.</p></div>
       </div>
     </div>
   </section>
